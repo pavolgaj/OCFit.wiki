@@ -5,7 +5,7 @@ models based on [Agol et al. (2005)](http://adsabs.harvard.edu/abs/2005MNRAS.359
 ## Initialization
 ### ``OCFit.OCFit(t, oc, err = [ ])``
 For initialization these classes, it is necessary to give observed times of minima (O) and
-the values of O-C. The values of O-C could be obtained using the classes FitLinear and FitQuad.
+the values of O-C. The values of O-C could be obtained using the classes [FitLinear and FitQuad](https://github.com/pavolgaj/OCFit/wiki/FitLinear-and-FitQuad).
 It is also possible to set the errors of O-C.
 
 **Parameters**:
