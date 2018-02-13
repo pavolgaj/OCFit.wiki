@@ -160,3 +160,14 @@ Save figures also in eps format.
 
 Geweke analysis.
 ***
+
+### Epoch
+### ``OCFit.FitLinear.Epoch()``
+### ``OCFit.FitQuad.Epoch()``
+Calculation of epoch of all observed minima. This function is called during the
+initialization of the class. Obtained epochs are saved to variable ``epoch``.
+
+**Output**: numpy.array
+
+Calculated epochs.
+***
