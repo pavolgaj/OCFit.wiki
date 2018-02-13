@@ -63,3 +63,22 @@ also calculated stored in variable ``tC`` and new values of O-C stored in variab
 
 New values of O-C for calculated Q and linear ephemeris in days.
 ***
+### FitRobust
+### ``OCFit.FitLinear.FitRobust(n iter = 10)``
+### ``OCFit.FitQuad.FitRobust(n iter = 10)``
+The function for fitting linear / quadratic trend in O-C diagrams using robust regression. 
+It is suitable to use this function in cases if there are a lot of outlier points in the
+data. New values of fitted parameters are written to variable ``params``; their uncertainties
+are in variable ``params_err``. The new times (C) are also calculated stored in variable ``tC``
+and new values of O-C stored in variable new ``oc``.
+
+**Parameters**:
+
+**n iter**: integer, optional
+
+Number of iterations.
+
+**Output**: numpy.array
+
+New values of O-C.
+***
