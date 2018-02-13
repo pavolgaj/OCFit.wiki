@@ -27,3 +27,16 @@ parameters for fitting and model of O-C which will be used for fitting.
 |**fit_params**|list|The list of parameters which will be fitted. The names of parameters are said in description of specific model.|
 |**params**|dictionary, optional|The values of fixed parameters. The names of parameters are said in description of specific model.|
 |**model**|string, optional|Setting model which will be used for fitting of O-C. The name of model is same as name of function for calculation it. The default model is LiTE3.|
+
+## Working with weights of data points
+If it is possible, it is better to work directly with errors of data points and no with weights!
+In the case of work with weight (w), the errors could be compute as 1/w. But in many cases,
+these errors are really over-estimated.
+
+During working with weights is very good to follow these instruction:
+1. during initialization set errors as 1/w
+2. fitting using FitGA
+3. re-normalization of errors using AddWeight
+4. fitting by MC method using FitMCMC
+5. in the saving data by function SaveRes enter the weights in parameter ``weight``
+6. in the plotting figures enter weights in parameter ``weight`` and eventually use also ``trans_weight = True``
