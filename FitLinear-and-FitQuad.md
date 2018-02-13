@@ -17,7 +17,7 @@ used in other calculations, they are stored in variable ``oc``. It is also possi
 or uncertainties of times of minima (and also O-Cs). Eventually, if there are given only
 weights of individual points, it is possible to enter error as an invert value of weight.
 
-|Parameter|Type|Info|
+|Parameter|Type|Description|
 |-----|-----|----|
 |**t**|numpy.array or list|Observed times of minima (O).|
 |**t0**|float|Time of reference minimum.|
@@ -58,15 +58,12 @@ data. New values of fitted parameters are written to variable ``params``; their 
 are in variable ``params_err``. The new times (C) are also calculated stored in variable ``tC``
 and new values of O-C stored in variable new ``oc``.
 
-**Parameters**:
+|Parameter|Type|Description|
+|-----|-----|----|
+|**n iter**|integer, optional|Number of iterations.|
+| | |
+|**Output**|numpy.array|New values of O-C.|
 
-**n iter**: integer, optional
-
-Number of iterations.
-
-**Output**: numpy.array
-
-New values of O-C.
 ***
 ### FitMCMC
 ### ``OCFit.FitLinear.FitMCMC(n_iter , limits, steps, fit_params = [’P’, ’t0’], burn = 0, binn = 1, visible = True, db = ”)``
