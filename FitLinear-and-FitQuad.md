@@ -229,3 +229,23 @@ the errors of input data are wrong calculated (under- or over-estimated).
 
 Calculated errors.
 ***
+
+### AddWeight
+### ``OCFit.FitLinear.AddWeight(w)``
+### ``OCFit.FitQuad.AddWeight(w)``
+Adding the weights and normalization of errors on a basis of values of fitted parameters. This function could not be used before fitting the data. It could be done using
+function FitLinear / FitQuad or FitRobust. The size of error will be set that the value
+of reduced squared error chi2r will be equal 1.
+
+Function is good to use if there is only linear / quadratic trend in the data. Subsequently, during the repeated fitting better values of errors of parameters are obtained. It
+is necessary to use this function before fitting using MC method by function FitMCMC.
+
+**Parameters**:
+
+**w**: numpy.array
+
+Weights of points.
+
+**Output**: numpy.array
+
+Calculated errors.
