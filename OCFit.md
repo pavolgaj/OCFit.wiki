@@ -30,11 +30,11 @@ parameters for fitting and model of O-C which will be used for fitting.
 
 ## Working with weights of data points
 If it is possible, it is better to work directly with errors of data points and no with weights!
-In the case of work with weight (w), the errors could be compute as 1/w. But in many cases,
+In the case of work with weight (_w_), the errors could be compute as _1/w_. But in many cases,
 these errors are really over-estimated.
 
 During working with weights is very good to follow these instruction:
-1. during initialization set errors as 1/w
+1. during initialization set errors as _1/w_
 2. fitting using FitGA
 3. re-normalization of errors using AddWeight
 4. fitting by MC method using FitMCMC
