@@ -192,3 +192,15 @@ is necessary to use this function before fitting using MC method by function Fit
 |**w**|numpy.array|Weights of points.|
 ||||
 |**Output**|numpy.array|Calculated errors.|
+***
+
+### Summary
+### ``OCFit.FitLinear.Sumarry(name = ”)``
+### ``OCFit.FitQuad.Sumarry(name = ”)``
+Summary of values and errors of fitted parameters. The output could be saved to
+file or written on screen.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|name|string, optional|Name of output file.|
+***
