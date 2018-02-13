@@ -17,27 +17,13 @@ used in other calculations, they are stored in variable ``oc``. It is also possi
 or uncertainties of times of minima (and also O-Cs). Eventually, if there are given only
 weights of individual points, it is possible to enter error as an invert value of weight.
 
-**Parameters**:
-
-**t**: numpy.array or list
-
-Observed times of minima (O).
-
-**t0**: float
-
-Time of reference minimum.
-
-**P**: float
-
-Period of the system.
-
-**oc**: numpy.array or list, optional
-
-Calculated values of O-Cs in days.
-
-**err**: numpy.array or list, optional
-
-Errors of O-C values or times O.
+|Parameter|Type|Info|
+|-----|-----|----|
+|**t**|numpy.array or list|Observed times of minima (O).|
+|**t0**|float|Time of reference minimum.|
+|**P**|float|Period of the system.|
+|**oc**|numpy.array or list, optional|Calculated values of O-Cs in days.|
+|**err**|numpy.array or list, optional|Errors of O-C values or times O.|
 
 ## Available functions
 ### FitLinear
