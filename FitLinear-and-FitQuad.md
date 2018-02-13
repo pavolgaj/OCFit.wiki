@@ -31,7 +31,7 @@ weights of individual points, it is possible to enter error as an invert value o
 The basic function for fitting linear trend in O-C diagram. **This function is only
 available in a class FitLinear.** New values of linear ephemeris are written to variable ``params``; 
 their uncertainties are in variable ``params_err``. The new times (C) are also
-calculated stored in variable ``tC`` and new values of O-C stored in variable new ``oc``.
+calculated stored in variable ``tC`` and new values of O-C stored in variable ``new_oc``.
 
 |Parameter|Type|Description|
 |-----|-----|----|
@@ -44,7 +44,7 @@ calculated stored in variable ``tC`` and new values of O-C stored in variable ne
 The basic function for fitting quadratic trend in O-C diagram. **This function is
 only available in a class FitQuad.** New values of Q and linear ephemeris are written
 to variable ``params``; their uncertainties are in variable ``params_err``. The new times (C) are
-also calculated stored in variable ``tC`` and new values of O-C stored in variable new ``oc``.
+also calculated stored in variable ``tC`` and new values of O-C stored in variable ``new_oc``.
 
 |Parameter|Type|Description|
 |-----|-----|----|
@@ -59,7 +59,7 @@ The function for fitting linear / quadratic trend in O-C diagrams using robust r
 It is suitable to use this function in cases if there are a lot of outlier points in the
 data. New values of fitted parameters are written to variable ``params``; their uncertainties
 are in variable ``params_err``. The new times (C) are also calculated stored in variable ``tC``
-and new values of O-C stored in variable new ``oc``.
+and new values of O-C stored in variable ``new_oc``.
 
 |Parameter|Type|Description|
 |-----|-----|----|
@@ -77,7 +77,7 @@ The function for fitting linear / quadratic trend in O-C diagram using Monte Car
 parameters were calculated. They could be obtained from fitting using function FitLinear
 / FitQuad or FitRobust. New values of fitted parameters are written to variable ``params``;
 their uncertainties are in variable ``params_err``. The new times (C) are also calculated stored
-in variable ``tC`` and new values of O-C stored in variable new ``oc``.
+in variable ``tC`` and new values of O-C stored in variable ``new_oc``.
 
 More detail description of Monte Carlo method is in a part about the class [OCFit](https://github.com/pavolgaj/OCFit/wiki/OCFit).
 
@@ -90,7 +90,7 @@ More detail description of Monte Carlo method is in a part about the class [OCFi
 |**burn**|float, optional|Number of MC steps which will be reject from calculation.|
 |**binn**|float, optional|The size of one block for binning.|
 |**db**|string, optional|Name of file for saving MC sampling.|
-|**visible**|boolean, optional|Display progress of fitting and summary of results from pymc.|
+|**visible**|boolean, optional|Display progress of fitting and summary of results from ``pymc``.|
 ||||
 |**Output**|numpy.array|New values of O-C.|
 ***
