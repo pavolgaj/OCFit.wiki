@@ -17,7 +17,7 @@ used in other calculations, they are stored in variable oc. It is also possible 
 or uncertainties of times of minima (and also O-Cs). Eventually, if there are given only
 weights of individual points, it is possible to enter error as an invert value of weight.
 
-Parameters:
+**Parameters**:
 
 **t**: numpy.array or list
 
@@ -38,3 +38,17 @@ Calculated values of O-Cs in days.
 **err**: numpy.array or list, optional
 
 Errors of O-C values or times O.
+
+## Available functions
+### FitLinear
+### ``OCFit.FitLinear.FitLinear()``
+The basic function for fitting linear trend in O-C diagram. This function is only
+available in a class FitLinear. New values of linear ephemeris are written to variable params; 
+their uncertainties are in variable params err. The new times (C) are also
+calculated stored in variable tC and new values of O-C stored in variable new oc.
+
+
+**Output**: numpy.array
+
+New values of O-C calculated on the basis of new linear ephemeris in days.
+***
