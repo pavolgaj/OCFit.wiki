@@ -25,6 +25,5 @@ parameters for fitting and model of O-C which will be used for fitting.
 |**limits**|dictionary|Limits of fitted parameters. It is necessary to set the list with lower and upper limit for each fitted parameter. The names of parameters are said in description of specific model.|
 |**steps**|dictionary|Steps of fitted parameters. It is necessary to set the size of step for each fitted parameter. The names of parameters are said in description of specific model.|
 |**fit_params**|list|The list of parameters which will be fitted. The names of parameters are said in description of specific model.|
-|**params**|dictionary, optional|The values of fixed parameters. The names of parameters are said in description of
-specific model.|
+|**params**|dictionary, optional|The values of fixed parameters. The names of parameters are said in description of specific model.|
 |**model**|string, optional|Setting model which will be used for fitting of O-C. The name of model is same as name of function for calculation it. The default model is LiTE3.|
