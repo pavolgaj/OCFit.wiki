@@ -81,43 +81,18 @@ in variable ``tC`` and new values of O-C stored in variable new ``oc``.
 
 More detail description of Monte Carlo method is in a part about the class [OCFit](https://github.com/pavolgaj/OCFit/wiki/OCFit).
 
-**Parameters**:
-
-**n_iter**: float
-
-Number of MC steps.
-
-**limits**: dictionary
-
-Limits for fitted parameters.
-
-**steps**: dictionary
-
-The steps for fitted parameters.
-
-**fit_params**: list
-
-List of fitted parameters.
-
-**burn**: float, optional
-
-Number of MC steps which will be reject from calculation.
-
-**binn**: float, optional
-
-The size of one block for binning.
-
-**db**: string, optional
-
-Name of file for saving MC sampling.
-
-**visible**: boolean, optional
-
-Display progress of fitting and summary of results from pymc.
-
-**Output**: numpy.array
-
-New values of O-C.
+|Parameter|Type|Description|
+|-----|-----|----|
+|**n_iter**|float|Number of MC steps.|
+|**limits**|dictionary|Limits for fitted parameters.|
+|**steps**|dictionary|The steps for fitted parameters.|
+|**fit_params**|list|List of fitted parameters.|
+|**burn**|float, optional|Number of MC steps which will be reject from calculation.|
+|**binn**|float, optional|The size of one block for binning.|
+|**db**|string, optional|Name of file for saving MC sampling.|
+|**visible**|boolean, optional|Display progress of fitting and summary of results from pymc.|
+||||
+|**Output**|numpy.array|New values of O-C.|
 ***
 
 ### InfoMCMC
