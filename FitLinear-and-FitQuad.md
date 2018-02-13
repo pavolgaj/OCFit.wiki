@@ -69,8 +69,8 @@ and new values of O-C stored in variable ``new_oc``.
 
 ***
 ### FitMCMC
-### ``OCFit.FitLinear.FitMCMC(n_iter , limits, steps, fit_params = [’P’, ’t0’], burn = 0, binn = 1, visible = True, db = ”)``
-### ``OCFit.FitQuad.FitMCMC(n_iter , limits, steps, fit_params = [’Q’, ’P’, ’t0’], burn = 0, binn = 1, visible = True, db = ”)``
+### ``OCFit.FitLinear.FitMCMC(n_iter , limits, steps, fit_params = ['P', 't0'], burn = 0, binn = 1, visible = True, db = '')``
+### ``OCFit.FitQuad.FitMCMC(n_iter , limits, steps, fit_params = ['Q', 'P', 't0'], burn = 0, binn = 1, visible = True, db = '')``
 
 The function for fitting linear / quadratic trend in O-C diagram using Monte Carlo
 (MC) method. Running of this function is possible only if the initial values of fitted
@@ -195,8 +195,8 @@ is necessary to use this function before fitting using MC method by function Fit
 ***
 
 ### Summary
-### ``OCFit.FitLinear.Sumarry(name = ”)``
-### ``OCFit.FitQuad.Sumarry(name = ”)``
+### ``OCFit.FitLinear.Sumarry(name = '')``
+### ``OCFit.FitQuad.Sumarry(name = '')``
 Summary of values and errors of fitted parameters. The output could be saved to
 file or written on screen.
 
@@ -206,8 +206,8 @@ file or written on screen.
 ***
 
 ### Plot
-### ``OCFit.FitLinear.Plot(name = ”, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = ’JD’, offset = 2400000, trans = True, title = ”, epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
-### ``OCFit.FitQuad.Plot(name = ”, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = ’JD’, offset = 2400000, trans = True, title = ”, epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
+### ``OCFit.FitLinear.Plot(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
+### ``OCFit.FitQuad.Plot(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
 
 Plotting original values of O-C and linear / quadratic fit. It is possible to save figure
 to ``png`` file (eventually also to ``eps``) or only display it on the screen. Outlier points or points
@@ -245,8 +245,8 @@ plotted figure on according to given weights without errorbars.
 |**double_ax**|boolean, optional|Double x axis - dates + epochs.|
 ***
 ### PlotRes
-### ``OCFit.FitLinear.PlotRes(name = ”, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = ’JD’, offset = 2400000, trans = True, title = ”, epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
-### ``OCFit.FitQuad.PlotRes(name = ”, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = ’JD’, offset = 2400000, trans = True, title = ”, epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
+### ``OCFit.FitLinear.PlotRes(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
+### ``OCFit.FitQuad.PlotRes(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
 Plotting the new values of O-C calculated for values of fitted parameters. It is
 possible to save figure to ``png`` file (eventually also to ``eps``) or only display it on the screen.
 Outlier points or points with big error could not be plotted. Values of O-C could be
@@ -326,7 +326,7 @@ using function ``numpy.loadtxt``.
 
 ``t = 1e-5*E**2+15*E + 1540.4 + np.random.normal(scale = 0.01, size = E.shape)``
 
-``err = 0.01*np.ones(E.shape) #errors of ’observed’ times``
+``err = 0.01*np.ones(E.shape) #errors of 'observed' times``
 
 ``#usage of FitLinear to first estimation of linear ephemeris``
 
