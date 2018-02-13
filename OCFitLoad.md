@@ -7,8 +7,6 @@ all function of class [OCFit](https://github.com/pavolgaj/OCFit/wiki/OCFit).
 For initialization of this class, it is necessary to enter only the name of file in which the
 parameters of the class [OCFit](https://github.com/pavolgaj/OCFit/wiki/OCFit) are saved.
 
-**Parameters**:
-
-**path**: string
-
-Name of file with saved parameters.
+|Parameter|Type|Description|
+|-----|-----|----|
+|**path**|string|Name of file with saved parameters.|
