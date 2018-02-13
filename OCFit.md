@@ -87,7 +87,7 @@ variable ``availableModels``.
 ***
 
 ### ModelParams
-###  ``OCFit.OCFit.ModelParams(model = ”, allModels = False)``
+###  ``OCFit.OCFit.ModelParams(model = '', allModels = False)``
 Displaying the parameters of selected model of O-C or all available models. If no parameter
 is given, the parameters of model set in variable model are displayed.
 
@@ -112,3 +112,27 @@ in [Irwin (1952)](http://adsabs.harvard.edu/abs/1952ApJ...116..211I). It is not 
 |**P3**|float|Period of the 3rd body in days.|
 ||||
 |**Output**|numpy.array|Values of O-C calculated from LiTE model.|
+***
+
+### AgolInPlanet
+### ``OCFit.OCFit.AgolInPlanet(t, P, a, w, e, mu3, r3, w3, t03, P3)``
+Function for calculation of O-C based on model of perturbations caused by inner planet
+according to paper Agol et al. (2005, their eq. (12)). Set ``model = 'AgolInPlanet'`` for using this
+model. The names of parameters for fitting, setting limits, steps and values of parameters are
+same same as the name of input parameters of this function (except of time ``t``). 
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**t**|numpy.array|Times for calculation the values of O-C.|
+|**P**|float|Period of transiting exoplanet in days.|
+|**a**|float|Semi-mayor axis of orbits of transiting exoplanet in AU.|
+|**w**|float|Longitude of pericenter of transiting exoplanet in radians.|
+|**e**|float|Eccentricity of the orbit of transiting exoplanet.|
+|**mu3**|float|Reduced mass of the 3rd body (inner planet).|
+|**r3**|float|Radius of the orbit of the 3rd body.
+|**w3**|float|Longitude of pericenter of the 3rd body.|
+|**t03**|float|Time of pericenter passage of the 3rd body.|
+|**P3**|float|Period of the 3rd body in days.|
+||||
+|**Output**|numpy.array|Values of O-C calculated from model.|
+***
