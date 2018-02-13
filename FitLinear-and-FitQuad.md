@@ -33,9 +33,10 @@ available in a class FitLinear.** New values of linear ephemeris are written to 
 their uncertainties are in variable ``params_err``. The new times (C) are also
 calculated stored in variable ``tC`` and new values of O-C stored in variable new ``oc``.
 
-**Output**: numpy.array
-
-New values of O-C calculated on the basis of new linear ephemeris in days.
+|Parameter|Type|Description|
+|-----|-----|----|
+||||
+|**Output**|numpy.array|New values of O-C calculated on the basis of new linear ephemeris in days.|
 ***
 
 ### FitQuad
@@ -45,9 +46,11 @@ only available in a class FitQuad.** New values of Q and linear ephemeris are wr
 to variable ``params``; their uncertainties are in variable ``params_err``. The new times (C) are
 also calculated stored in variable ``tC`` and new values of O-C stored in variable new ``oc``.
 
-**Output**: numpy.array
+|Parameter|Type|Description|
+|-----|-----|----|
+||||
+|**Output**|numpy.array|New values of O-C for calculated Q and linear ephemeris in days.|
 
-New values of O-C for calculated Q and linear ephemeris in days.
 ***
 ### FitRobust
 ### ``OCFit.FitLinear.FitRobust(n iter = 10)``
