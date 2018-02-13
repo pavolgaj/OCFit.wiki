@@ -171,3 +171,28 @@ initialization of the class. Obtained epochs are saved to variable ``epoch``.
 
 Calculated epochs.
 ***
+### PhaseCurve
+### ``OCFit.FitLinear.PhaseCurve(P, t0, plot = False)``
+### ``OCFit.FitLinear.PhaseCurve(P, t0, plot = False)``
+Calculation of phase curve on the basis of given linear ephemeris. The final phase
+curve could be display on a figure.
+
+**Parameters**:
+
+**P**: float
+
+Period.
+
+**t0**: float
+
+Time of reference minimum.
+
+**plot**: boolean, optional
+
+Plot also a figure or only calculated phase curve.
+
+**Output**: numpy.array
+
+Phases and values of O-C.
+***
+
