@@ -45,9 +45,9 @@ During working with weights is very good to follow these instruction:
 The base of successful fitting is to choose appropriate model. It is useful to minimize the
 number of model parameter and also number of fitted parameter. It means, not use model
 with a lot of parameters while many of them are fixed, if it is not really necessary. Using of
-such complicated model unnecessarily extends computing time and sometime salso decrease a
+such complicated model unnecessarily extends computing time and sometimes also decrease a
 quality of results. Because of this fact, it is sometimes more appropriate to work with residue
-and not with original data, e. g. for fitting O-C influenced by LiTE from 3 rd and also 4 th body.
+and not with original data, e. g. for fitting O-C influenced by LiTE from 3rd and also 4th body.
 Eventually, firstly remove linear / quadratic trend using functions from [FitLinear and FitQuad](https://github.com/pavolgaj/OCFit/wiki/FitLinear-and-FitQuad)
 and in the next step fit more complicated changes. It is also useless to fit a parameter which
 has near zero value, has no influence on shape of model curve and its value is on level of its
@@ -74,7 +74,7 @@ number of generations and a size of one generation to >= _100 − 200× number o
 Like some universal settings, it could be used to set both to the value 1000. For the first test of
 fitting with GA, it is enough to set both parameters to 100. In a case of Monte Carlo method,
 the sufficient number of iterations depends on quality of input data, precision of started values
-and type of model, it is mainly in the range from 10 5 to 10 7 . Some universal value should be
-10 6 . Many times, it is needful to remove at least 10 3 of the first values and use binning with the
+and type of model, it is mainly in the range from 1E5 to 1E7 . Some universal value should be
+1E6 . Many times, it is needful to remove at least 1E3 of the first values and use binning with the
 size 10 – 100. For the first estimation, it is enough to use only 1000 iterations without removing
 values and with unity binning.
