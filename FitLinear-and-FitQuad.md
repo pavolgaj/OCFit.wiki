@@ -202,16 +202,12 @@ file or written on screen.
 
 |Parameter|Type|Description|
 |-----|-----|----|
-|name|string, optional|Name of output file.|
+|**name**|string, optional|Name of output file.|
 ***
 
 ### Plot
-### ``OCFit.FitLinear.Plot(name = ”, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True,
-time_type = ’JD’, offset = 2400000, trans = True, title = ”, epoch = False, min_type =
-False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
-### ``OCFit.FitQuad.Plot(name = ”, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True,
-time_type = ’JD’, offset = 2400000, trans = True, title = ”, epoch = False, min_type =
-False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
+### ``OCFit.FitLinear.Plot(name = ”, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = ’JD’, offset = 2400000, trans = True, title = ”, epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
+### ``OCFit.FitQuad.Plot(name = ”, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = ’JD’, offset = 2400000, trans = True, title = ”, epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
 
 Plotting original values of O-C and linear / quadratic fit. It is possible to save figure
 to ``png`` file (eventually also to ``eps``) or only display it on the screen. Outlier points or points
@@ -232,18 +228,19 @@ plotted figure on according to given weights without errorbars.
 
 |Parameter|Type|Description|
 |-----|-----|----|
-|name|string, optional|Name of file (without extension) where the figure will be saved.|
-|no_plot|integer, optional|Number of outlier points which will not be plotted.|
-|no_plot_err|integer, optional|Number of points with the biggest errors which will not be plotted.|
-|eps|boolean, optional|Save figure also to ``eps`` file. (It is necessary to set the name to variable name!)|
-|oc_min|boolean, optional|Values of O-C display in minutes, not in days.|
-|time_type|string, optional|Type of Julian date (JD, HJD, BJD).|
-|offset|float, optional|Value of offset of dates due to shortening values on x axis.|
-|trans|boolean, optional|Transform x values by the offset.|
-|title|string, optional|Title of the figure.|
-|epoch|boolean, optional|Axis x in epochs.|
-|min_type|boolean, optional|Distinguishing primary and secondary minima.|
-|weight|numpy.array, optional|Weights of points.|
-|trans weight|boolean, optional|Transformation of weights to the range 0 – 10.|
-|bw|boolean, optional|Black and white figure.|
-|double_ax|boolean, optional|Double x axis - dates + epochs.|
+|**name**|string, optional|Name of file (without extension) where the figure will be saved.|
+|**no_plot**|integer, optional|Number of outlier points which will not be plotted.|
+|**no_plot_err**|integer, optional|Number of points with the biggest errors which will not be plotted.|
+|**eps**|boolean, optional|Save figure also to ``eps`` file. (It is necessary to set the name to variable name!)|
+|**oc_min**|boolean, optional|Values of O-C display in minutes, not in days.|
+|**time_type**|string, optional|Type of Julian date (JD, HJD, BJD).|
+|**offset**|float, optional|Value of offset of dates due to shortening values on x axis.|
+|**trans**|boolean, optional|Transform x values by the offset.|
+|**title**|string, optional|Title of the figure.|
+|**epoch**|boolean, optional|Axis x in epochs.|
+|**min_type**|boolean, optional|Distinguishing primary and secondary minima.|
+|**weight**|numpy.array, optional|Weights of points.|
+|**trans_weight**|boolean, optional|Transformation of weights to the range 0 – 10.|
+|**bw**|boolean, optional|Black and white figure.|
+|**double_ax**|boolean, optional|Double x axis - dates + epochs.|
+***
