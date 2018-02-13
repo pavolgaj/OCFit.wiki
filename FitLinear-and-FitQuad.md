@@ -47,8 +47,19 @@ available in a class FitLinear. New values of linear ephemeris are written to va
 their uncertainties are in variable params err. The new times (C) are also
 calculated stored in variable tC and new values of O-C stored in variable new oc.
 
-
 **Output**: numpy.array
 
 New values of O-C calculated on the basis of new linear ephemeris in days.
+***
+
+### FitQuad
+### ``OCFit.FitQuad.FitQuad()``
+The basic function for fitting quadratic trend in O-C diagram. This function is
+only available in a class FitQuad. New values of Q and linear ephemeris are written
+to variable params; their uncertainties are in variable params err. The new times (C) are
+also calculated stored in variable tC and new values of O-C stored in variable new oc.
+
+**Output**: numpy.array
+
+New values of O-C for calculated Q and linear ephemeris in days.
 ***
