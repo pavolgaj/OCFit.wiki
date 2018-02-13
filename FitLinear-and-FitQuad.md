@@ -203,6 +203,7 @@ Calculation of errors of input data on a basis of values of fitted parameters. T
 function could not be used before fitting the data. It could be done using function
 FitLinear / FitQuad or FitRobust. For all point, the same error will be assigned. The
 size of error will be set that the value of reduced squared error chi2r will be equal 1.
+
 Function is good to use if there is only linear / quadratic trend in the data. Subsequently, during the repeated fitting better values of errors of parameters are obtained. It
 is necessary to use this function before fitting using MC method by function FitMCMC
 if the errors of input data were not given during initialization.
@@ -212,3 +213,19 @@ if the errors of input data were not given during initialization.
 Calculated errors.
 ***
 
+### CorrectErr
+### ``OCFit.FitLinear.CorrectErr()``
+### ``OCFit.FitQuad.CorrectErr()``
+Re-normalization of given errors of input data on a basis of values of fitted parameters. This function could not be used before fitting the data. It could be done using
+function FitLinear / FitQuad or FitRobust. The size of error will be set that the value of
+reduced squared error chi2r will be equal 1. For plotting the figure, original values of errors
+are used.
+
+Function is good to use if there is only linear / quadratic trend in the data. Subsequently, during the repeated fitting better values of errors of parameters are obtained.
+It is useful to use this function before fitting using MC method by function FitMCMC if
+the errors of input data are wrong calculated (under- or over-estimated).
+
+**Output**: numpy.array
+
+Calculated errors.
+***
