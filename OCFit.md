@@ -117,7 +117,7 @@ in [Irwin (1952)](http://adsabs.harvard.edu/abs/1952ApJ...116..211I). It is not 
 ### AgolInPlanet
 ### ``OCFit.OCFit.AgolInPlanet(t, P, a, w, e, mu3, r3, w3, t03, P3)``
 Function for calculation of O-C based on model of perturbations caused by inner planet
-according to paper Agol et al. (2005, their eq. (12)). Set ``model = 'AgolInPlanet'`` for using this
+according to paper [Agol et al. (2005, their eq. (12))](http://adsabs.harvard.edu/abs/2005MNRAS.359..567A). Set ``model = 'AgolInPlanet'`` for using this
 model. The names of parameters for fitting, setting limits, steps and values of parameters are
 same same as the name of input parameters of this function (except of time ``t``). 
 
