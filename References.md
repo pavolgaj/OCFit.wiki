@@ -23,5 +23,5 @@ Patil, A., Huard, D., Fonnesbeck, C. J. 2010. J Stat Softw., 35, 1.
 
 Razali, N. M., Geraghty, J. 2011. Proc. of the World Congress on Eng., II, 1134.
 
-Weise, T. 2011. Global Optimization Algorithm - Theory and Application. 2nd Ed. Germany:
+Weise, T. 2011. Global Optimization Algorithm - Theory and Application. 3rd Ed. Germany:
 online. http://www.it-weise.de/projects/bookNew.pdf.
