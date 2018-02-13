@@ -78,3 +78,11 @@ and type of model, it is mainly in the range from 1E5 to 1E7 . Some universal va
 1E6 . Many times, it is needful to remove at least 1E3 of the first values and use binning with the
 size 10 – 100. For the first estimation, it is enough to use only 1000 iterations without removing
 values and with unity binning.
+
+## Available functions
+### AvailableModels
+### ``OCFit.OCFit.AvailableModels()``
+Displaying available model of O-C. The list with names of all models is also saved in
+variable ``availableModels``.
+***
+
