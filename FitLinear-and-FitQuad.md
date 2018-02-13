@@ -83,8 +83,8 @@ Number of iterations.
 New values of O-C.
 ***
 ### FitMCMC
-### ``OCFit.FitLinear.FitMCMC(n iter , limits, steps, fit params = [’P’, ’t0’], burn = 0, binn = 1, visible = True, db = ”)``
-### ``OCFit.FitQuad.FitMCMC(n iter , limits, steps, fit params = [’Q’, ’P’, ’t0’], burn = 0, binn = 1, visible = True, db = ”)``
+### ``OCFit.FitLinear.FitMCMC(n_iter , limits, steps, fit_params = [’P’, ’t0’], burn = 0, binn = 1, visible = True, db = ”)``
+### ``OCFit.FitQuad.FitMCMC(n_iter , limits, steps, fit_params = [’Q’, ’P’, ’t0’], burn = 0, binn = 1, visible = True, db = ”)``
 
 The function for fitting linear / quadratic trend in O-C diagram using Monte Carlo
 (MC) method. Running of this function is possible only if the initial values of fitted
@@ -93,11 +93,11 @@ parameters were calculated. They could be obtained from fitting using function F
 their uncertainties are in variable ``params_err``. The new times (C) are also calculated stored
 in variable ``tC`` and new values of O-C stored in variable new ``oc``.
 
-More detail description of Monte Carlo method is in a part about the class OCFit.
+More detail description of Monte Carlo method is in a part about the class [OCFit](https://github.com/pavolgaj/OCFit/wiki/OCFit).
 
 **Parameters**:
 
-**n iter**: float
+**n_iter**: float
 
 Number of MC steps.
 
