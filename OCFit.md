@@ -86,3 +86,14 @@ Displaying available model of O-C. The list with names of all models is also sav
 variable ``availableModels``.
 ***
 
+### ModelParams
+###  ``OCFit.OCFit.ModelParams(model = ”, allModels = False)``
+Displaying the parameters of selected model of O-C or all available models. If no parameter
+is given, the parameters of model set in variable model are displayed.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**model**|string, optional|Name of selected model.|
+|**allModels**|boolean, optional|Display parameters of all available models.|
+***
+
