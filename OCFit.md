@@ -153,11 +153,31 @@ same same as the name of input parameters of this function (except of time t).
 |**a**|float|Semi-mayor axis of orbits of transiting exoplanet in AU.|
 |**w**|float|Longitude of pericenter of transiting exoplanet in radians.|
 |**e**|float|Eccentricity of the orbit of transiting exoplanet.|
-|**mu3**|float|Reduced mass of the 3 rd body (inner planet).|
-|**r3**|float|Radius of the orbit of the 3 rd body.|
-|**w3**|float|Longitude of pericenter of the 3 rd body.|
-|**t03**|float|Time of pericenter passage of the 3 rd body.|
+|**mu3**|float|Reduced mass of the 3rd body (inner planet).|
+|**r3**|float|Radius of the orbit of the 3rd body.|
+|**w3**|float|Longitude of pericenter of the 3rd body.|
+|**t03**|float|Time of pericenter passage of the 3rd body.|
 |**P3**|float|Period of the 3 rd body in days in days.|
+||||
+|**Output**|numpy.array|Values of O-C calculated from model.|
+***
+
+### AgolExPlanet
+### ``OCFit.OCFit.AgolExPlanet(t, P, mu3, e3, t03, P3)``
+Function for calculation of O-C based on model of perturbations caused by exterior planet
+according to paper [Agol et al. (2005, their eq. (25))](http://adsabs.harvard.edu/abs/2005MNRAS.359..567A). Set ``model = 'AgolExPlanet'`` for using this
+model. The names of parameters for fitting, setting limits, steps and values of parameters are
+same same as the name of input parameters of this function (except of time t). 
+
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**t**|numpy.array|Times for calculation the values of O-C.|
+|**P**|float|Period of transiting exoplanet in days.|
+|**mu3**|float|Reduced mass of the 3rd body (exterior planet).|
+|**e3**|float|Eccentricity of the orbit of the 3rd body.|
+|**t03**|float|Time of pericenter passage of the 3rd body.|
+|**P3**|float|Period of the 3rd body.|
 ||||
 |**Output**|numpy.array|Values of O-C calculated from model.|
 ***
