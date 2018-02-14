@@ -665,5 +665,5 @@ without errorbars.
 |**bw**|boolean, optional|Black and white figure.|
 |**double_ax**|boolean, optional|Double x axis - dates + epochs.|
 |**with_res**|boolean, optional|Common figure with residue.|
-|**legend**|list, optional|List of labels for legend (give ”, if the label could not be displayed; the 2nd model given trough params is the last one).|
+|**legend**|list, optional|List of labels for legend (give '', if the label could not be displayed; the 2nd model given trough params is the last one).|
 ***
