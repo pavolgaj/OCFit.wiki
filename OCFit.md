@@ -349,3 +349,18 @@ Because of it, the function KeplerEQMarkley is used in this case.
 ||||
 |**Output**|numpy.array or float|Values of eccentric anomaly in radians.|
 ***
+
+### KeplerEQMarkley
+### ``OCFit.OCFit.KeplerEQMarkley(M, e)``
+Function for solving the Kepler’s equation. Non-iterative algorithm from the paper [Markley
+(1995)](http://adsabs.harvard.edu/abs/1995CeMDA..63..101M) is used for solving. Computing time is nearly same, not depending on the given values of
+_e_ and _M_ . The calculation using this algorithm is faster like using function KeplerEQ for _e>=0.9_
+but it is better to use the function KeplerEQ for small values of eccentricity.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**M**|numpy.array or float|Values of mean anomaly in radians.|
+|**e**|float|Eccentricity of the orbit.|
+||||
+|**Output**|numpy.array or float|Values of eccentric anomaly in radians.|
+***
