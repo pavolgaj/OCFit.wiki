@@ -709,3 +709,59 @@ without errorbars.
 |**bw**|boolean, optional|Black and white figure.|
 |**double_ax**|boolean, optional|Double x axis - dates + epochs.|
 ***
+
+### Save
+### ``OCFit.OCFit.Save(path)``
+Saving the parameters of the class OCFit to file. It is possible to use the class OCFitLoad
+or function Load for loading them, again.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**path**|string|Name of the file to save parameters of the class.|
+***
+
+### Load
+### ``OCFit.OCFit.Load(path)``
+Loading the parameters of the class OCFit saved by function Save from the file. It is also
+possible to use the class OCFitLoad with the name of file as only one input parameters. It
+includes all function of the class OCFit.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**path**|string|Name of the file with saved parameters of the class.|
+***
+
+### SaveModel
+### ``OCFit.OCFit.SaveModel(name, E_min = None, E_max = None, n = 1000, params = {}, t0 = None, P = None)``
+Saving model curve of O-C calculated on the basis of the fit to file. It is possible to
+calculate model curve also for different set of parameters. Parameters are entered to ``params``, it is
+a ``dictionary`` with parameters of the model. The data are in columns: observed times of minima,
+epochs, model values of O-C.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**name**|string|Name of output file.|
+|**E_min**|float, optional|Minimal epoch (if not given, minimal epoch of the data).|
+|**E_max**|float, optional|Maximal epoch (if not given, maximal epoch of the data).|
+|**n**|integer, optional|Number of points for calculation of model O-C.|
+|**params**|dictionary, optional|Set of model parameters.|
+|**t0**|float, optional|Time of reference minimum (necessary, if t0 is not in model).|
+|**P**|float, optional|Period of system (necessary, if t0 is not in model).|
+***
+
+### SaveRes
+### ``OCFit.OCFit.SaveRes(name, params = {}, t0 = None, P = None, weight = [ ])``
+Saving residue (new values of O-C) between original values of O-C and O-Cs calculated from
+the fit to file. It is possible to calculate residue also for different set of parameters. Parameters
+are entered to ``params``, it is a ``dictionary`` with parameters of the model. The data are in columns:
+observed times of minima, epochs, new values of O-C (residue), errors (if given) or weight (if
+given).
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**name**|string|Name of output file.|
+|**params**|dictionary, optional|Set of model parameters.|
+|**t0**|float, optional|Time of reference minimum (necessary, if t0 is not in model).|
+|**P**|float, optional|Period of system (necessary, if t0 is not in model).|
+|**weight**|numpy.array, optional|Weights of data points.|
+***
