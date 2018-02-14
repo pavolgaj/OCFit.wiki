@@ -296,3 +296,24 @@ same same as the name of input parameters of this function (except of time ``t``
 ||||
 |**Output**|numpy.array|Values of O-C calculated from model.|
 ***
+
+### Apsidal
+### ``OCFit.OCFit.Apsidal(t, t0, P, w0, dw, e, min_type)``
+Function for calculation of O-C based on the model of apsidal motion. Details are in
+[Giménez & Bastero (1995)](http://adsabs.harvard.edu/abs/1995Ap%26SS.226...99G). The function Epoch has to be used before using this model. Set
+``model = 'Apsidal'`` for using this model. The names of parameters for fitting, setting limits, steps
+and values of parameters are same same as the name of input parameters of this function (except
+of time ``t`` and types of minima ``min_type``). 
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**t**|numpy.array|Times for calculation the values of O-C.|
+|**t0**|float|Time of reference minimum.|
+|**P**|float|Period of Eclipsing binary in days.|
+|**w0**|float|Initial longitude of pericenter in radians.|
+|**dw**|float|Angular velocity of line of apsides in radians per period.|
+|**e**|float|Eccentricity of the orbit.|
+|**min_type**|numpy.array|Type of minima (0 = primary, 1 = secondary).|
+||||
+|**Output**|numpy.array|Values of O-C calculated from model.|
+***
