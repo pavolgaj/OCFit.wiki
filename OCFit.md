@@ -268,3 +268,31 @@ the name of input parameters of this function (except of time ``t``).
 ||||
 |**Output**|numpy.array|Values of O-C calculated from model.|
 ***
+
+### LiTE34Quad
+### ``OCFit.OCFit.LiTE34Quad(t, t0, P, Q, a_sin_i3, e3, w3, t03, P3, a_sin_i4, e4, w4, t04, P4)``
+Function for calculation of O-C based on model of LiTE caused by presence of the 3rd
+and the 4th body combined with the quadratic model of O-C. Details are in [Irwin (1952)](http://adsabs.harvard.edu/abs/1952ApJ...116..211I). The
+function Epoch has to be used before using this model. Set ``model = 'LiTE34Quad'`` for using this
+model. The names of parameters for fitting, setting limits, steps and values of parameters are
+same same as the name of input parameters of this function (except of time ``t``). 
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**t**|numpy.array|Times for calculation the values of O-C.|
+|**t0**|float|Time of reference minimum.|
+|**P**|float|Period of Eclipsing binary in days.|
+|**Q**|float|Quadratic term.|
+|**a_sin_i3**|float|Value of a sin i3 in AU.|
+|**e3**|float|Eccentricity of the orbit of the 3rd body.|
+|**w3**|float|Longitude of pericenter of orbit of the 3rd body in radians.|
+|**t03**|float|Time of pericenter passage of the 3rd body.|
+|**P3**|float|Period of the 3rd body in days.|
+|**a_sin_i4**|float|Value of a sin i4 in AU.|
+|**e4**|float|Eccentricity of the orbit of the 4th body.|
+|**w4**|float|Longitude of pericenter of orbit of the 4th body in radians.|
+|**t04**|float|Time of pericenter passage of the 4th body.|
+|**P4**|float|Period of the 4th body in days.|
+||||
+|**Output**|numpy.array|Values of O-C calculated from model.|
+***
