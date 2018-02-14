@@ -317,3 +317,19 @@ of time ``t`` and types of minima ``min_type``).
 ||||
 |**Output**|numpy.array|Values of O-C calculated from model.|
 ***
+
+### Model
+### ``OCFit.OCFit.Model(t = [], params = {}, min_type = [])``
+Function for calculation of selected model of O-C based on given set of parameters in given
+times. Parameters are given using dictionary and their names are same as names used for setting
+the model (see descriptions of individual models). If some of parameters of this function is not
+given, the corresponding parameter from the class will be used.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**t**|numpy.array or float, optional|Times for calculation the values of O-C.|
+|**params**|dictionary, optional|Set of model parameters.|
+|**min_type**|numpy.array or float, optional|Type of minima (0 = primary, 1 = secondary).|
+||||
+|**Output**|numpy.array|Values of O-C calculated from model.|
+***
