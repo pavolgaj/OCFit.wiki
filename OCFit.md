@@ -667,3 +667,45 @@ without errorbars.
 |**with_res**|boolean, optional|Common figure with residue.|
 |**legend**|list, optional|List of labels for legend (give '', if the label could not be displayed; the 2nd model given trough params is the last one).|
 ***
+
+### PlotRes
+### ``OCFit.OCFit.PlotRes(name = '', no_plot = 0, no_plot_err = 0, params = {}, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax=False)``
+Plotting residue (new values of O-C) between original values of O-C and O-Cs calculated
+from the fit. It is possible to calculate residue also for different set of parameters. Parameters
+are entered to ``params``, it is a ``dictionary`` with parameters of the model.
+
+It is possible to save figure to ``png`` file (eventually also to ``eps``) or only display it on the
+screen. Outlier points or points with big error could not be plotted. Values of O-C could be
+displayed in minutes or in days. It is possible to set different type of Julian date displayed
+on x-label. Date could be transformed by subtraction of given offset. If the date was already
+transformed before, it is necessary to disable transformation of x values (``trans = False``) but the
+value of used offset is suitable to set due to the label on x axis. It is also possible to use epochs
+on x axis or also have two axis with Julian dates and epochs together. In the case, if the values
+of O-C of primary and also secondary minima are available, it is possible to distinguished it
+using the parameter ``min_type = True``. Primary minima are displayed be full circle and the
+secondary by empty circle. If the weights of points are available, they could be shown on the
+figures by entering them to ``weight``. Weights are divided into these categories: 0-3, 3-5, 5-8, 8-10.
+In the case, that the weights are not in this interval, it is necessary to transform them by setting
+``trans_weight = True``. If the errors of data points were setted up during initialization of the class
+and now the weights are given to ``weight``, there will be plotted figure on according to given weights
+without errorbars.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**name**|string, optional|Name of file (without extension) where the figure will be saved.|
+|**no_plot**|integer, optional|Number of outlier points which will not be plotted.|
+|**no_plot_err**|integer, optional|Number of points with the biggest errors which will not be plotted.|
+|**params**|dictionary, optional|Parameters of the model.|
+|**eps**|boolean, optional|Save figure also to eps file. (It is necessary to set the name to variable name!)|
+|**oc_min**|boolean, optional|Values of O-C display in minutes, not in days.|
+|**time_type**|string, optional|Type of Julian date (JD, HJD, BJD).|
+|**offset**|float, optional|Value of offset of dates due to shortening values on x axis.|
+|**trans**|boolean, optional|Transform x values by the offset.|
+|**title**|string, optional|Title of the figure.|
+|**epoch**|boolean, optional|Axis x in epochs.|
+|**min_type**|boolean, optional|Distinguishing primary and secondary minima.|
+|**weight**|numpy.array, optional|Weights of points.|
+|**trans_weight**|boolean, optional|Transformation of weights to the range 0 – 10.|
+|**bw**|boolean, optional|Black and white figure.|
+|**double_ax**|boolean, optional|Double x axis - dates + epochs.|
+***
