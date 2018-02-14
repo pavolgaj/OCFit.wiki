@@ -395,8 +395,7 @@ could be display on a figure.
 ***
 
 ### FitGA
-### ``OCFit.OCFit.FitGA(generation, size, mut = 0.5, SP = 2, plot_graph = False, visible = True,
-n_thread = 1, db = '')``
+### ``OCFit.OCFit.FitGA(generation, size, mut = 0.5, SP = 2, plot_graph = False, visible = True, n_thread = 1, db = '')``
 Fitting values of O-C using genetic algorithms (GA). For using this function, it is necessary
 to set limits and steps of all fitted parameters. Fitting using GA is
 good to obtain the first estimation of values of parameters which could be used for fitting using
