@@ -425,3 +425,52 @@ or [Weise (2011)](http://www.it-weise.de/projects/bookNew.pdf).
 ||||
 |**Output**|dictionary|Values of fitted parameters.|
 ***
+
+### InfoGA
+### ``OCFit.OCFit.InfoGA(db, eps = False)``
+Function for detail analysis of results of GA obtained using FitGA. For each of fitted
+parameters, the figure displaying its values through individual generations is generated.
+The figure with progress of the chi2 error in individual generations and the file with summary
+information about fitting are also created.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**db**|string|Name of the file with saved fitting.|
+|**eps**|boolean, optional|Save figures also in eps format.|
+***
+
+### FitMCMC
+### ``OCFit.OCFit.FitMCMC(n_iter, burn = 0, binn = 1, visible = True, db = '')``
+The function for fitting O-C diagram using Markov chain Monte Carlo (MCMC) method.
+It is necessary to have installed package ``pymc`` ([Patil et al., 2010](https://www.jstatsoft.org/article/view/v035i04)). Running of this function is
+possible only if the initial values of fitted parameters were calculated. They could be obtained
+from fitting using function FitGA or by manually setting them in ``params``.
+
+It is necessary to set suitable number of iterations in a variable ``n_iter``. Sometimes, it is also necessary to set some other
+parameters for MCMC. In case that the initial values of parameters are not close to their optimal
+values to which MC method converge, it is necessary to set using parameter ``burn`` a number of
+MC steps which are removed. Now, the only values in equilibrium are used for the calculation
+of mean values and errors. The next problem could be strong correlation between following MC
+steps. It is possible to reduce it by binning generated sequence of MC steps. The size of one
+block is setted up through parameter ``binn``.
+
+Obtained MC sampling could be saved to file and analysed by function InfoMCMC.
+
+If the errors of data points were not given during initialization of class, it is necessary to
+calculate it using function CalcErr. Eventually, if the weights are available, it is necessary to
+transform them to the errors using function AddWeight. In a case, that fitting using FitGA gives
+good results but fitting using MCMC method worsen them, it could be problem in over-estimated
+errors of data points. It is possible to normalise them using CorrectErr.
+
+More details about using MCMC method could be found in [Brooks et al. (2011)](https://www.crcpress.com/Handbook-of-Markov-Chain-Monte-Carlo/Brooks-Gelman-Jones-Meng/p/book/9781420079418).
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**n_iter**|float|Number of MC steps.|
+|**burn**|float, optional|Number of MC steps which will be reject from calculation.|
+|**binn**|float, optional|The size of one block for binning.|
+|**visible**|boolean, optional|Display progress of fitting and summary of results from ``pymc``.|
+|**db**|string, optional|Name of file for saving MC sampling.|
+||||
+|**Output**|dictionary, dictionary|Values and errors of fitted parameters.|
+***
