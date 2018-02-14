@@ -549,3 +549,46 @@ values of parameters give model O-C close to the real data.
 |**Output**|numpy.array|Calculated errors.|
 ***
 
+### Amplitude
+### ``OCFit.OCFit.Amplitude()``
+Function for calculation of amplitude of O-C based on the used model and setted up
+parameters. If the function FitMCMC was used, the uncertainty will be also calculated. Obtained
+value is saved to variable ``paramsMore`` and error to variable ``paramsMore_err``.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+||||
+|**Output**|dictionary|Calculated amplitude and error.|
+***
+
+### Summary
+### ``OCFit.OCFit.Sumarry(name = '')``
+Summary of values and errors of fitted parameters. It is possible to save output to file or
+display it on the screen.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**name**|string, optional|Name of output file.|
+***
+
+### Chi2
+### ``OCFit.OCFit.Chi2(params)``
+Function for calculation of chi2 error for given set of parameters and setted up model.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**params**|dictionary|Set of parameters of the model.|
+||||
+|**Output**|float|Calculated chi2 error.|
+***
+
+### MassFun
+### ``OCFit.OCFit.MassFun()``
+Function for calculation of mass function for models based on LiTE. If the function FitMCMC was used, the uncertainty will be also calculated. Obtained value is saved to variable
+``paramsMore`` and error to variable ``paramsMore_err``.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+||||
+|**Output**|dictionary|Calculated mass function and error.|
+***
