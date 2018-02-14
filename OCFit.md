@@ -496,3 +496,56 @@ The last output is table with correlation coefficients between fitted parameters
 |**eps**|boolean, optional|Save figures also in eps format.|
 |**geweke**|boolean, optional|Geweke analysis.|
 ***
+
+### CalcErr
+### ``OCFit.OCFit.CalcErr()``
+Calculation of errors of input data on a basis of values of fitted parameters. This function
+could not be used before fitting the data. For all point, the same error will be assigned. The size
+of error will be set that the value of reduced squared error chi2r will be equal 1.
+
+It is necessary to use this function before fitting using MC method by function FitMCMC
+if the errors of input data were not given during initialization. It is possible to fit data using
+genetic algorithms by function FitGA. It is assumed that actual values of parameters give model
+O-C close to the real data.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+||||
+|**Output**|numpy.array|Calculated errors.|
+***
+
+### CorrectErr
+### ``OCFit.OCFit.CorrectErr()``
+Re-normalization of given errors of input data on a basis of values of fitted parameters.
+This function could not be used before fitting the data. The size of error will be set that the
+value of reduced squared error chi2r will be equal 1. For plotting the figure, original values of errors
+are used.
+
+It is useful to use this function before fitting using MC method by function FitMCMC if
+the errors of input data are wrong calculated (under- or over-estimated). It is possible to fit data
+using genetic algorithms by function FitGA. It is assumed that actual values of parameters give
+model O-C close to the real data.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+||||
+|**Output**|numpy.array|Calculated errors.|
+***
+
+### AddWeight
+### ``OCFit.OCFit.AddWeight(w)``
+Adding the weights and normalization of errors on a basis of values of fitted parameters.
+This function could not be used before fitting the data. The size of error will be set that the
+value of reduced squared error chi2r will be equal 1.
+
+It is necessary to use this function before fitting using MC method by function FitMCMC.
+It is possible to fit data using genetic algorithms by function FitGA. It is assumed that actual
+values of parameters give model O-C close to the real data.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**w**|numpy.array|Weights of points.|
+||||
+|**Output**|numpy.array|Calculated errors.|
+***
+
