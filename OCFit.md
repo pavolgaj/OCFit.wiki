@@ -321,7 +321,7 @@ of time ``t`` and types of minima ``min_type``).
 ### Model
 ### ``OCFit.OCFit.Model(t = [], params = {}, min_type = [])``
 Function for calculation of selected model of O-C based on given set of parameters in given
-times. Parameters are given using dictionary and their names are same as names used for setting
+times. Parameters are given using ``dictionary`` and their names are same as names used for setting
 the model (see descriptions of individual models). If some of parameters of this function is not
 given, the corresponding parameter from the class will be used.
 
@@ -337,8 +337,8 @@ given, the corresponding parameter from the class will be used.
 ### KeplerEQ
 ### ``OCFit.OCFit.KeplerEQ(M, e, eps = 1e-10)``
 Function for solving the Kepler’s equation. Newton-Raphson iteration scheme is used for
-solving. The expression S 9 from the paper [Odell & Gooding (1986)](http://adsabs.harvard.edu/abs/1986CeMec..38..307O) is used as started value. The
-solution converge for all values of e and M . Computing time starts rapidly raise for e & 0.9.
+solving. The expression _S9_ from the paper [Odell & Gooding (1986)](http://adsabs.harvard.edu/abs/1986CeMec..38..307O) is used as started value. The
+solution converge for all values of _e_ and _M_ . Computing time starts rapidly raise for _e>=0.9_.
 Because of it, the function KeplerEQMarkley is used in this case.
 
 |Parameter|Type|Description|
