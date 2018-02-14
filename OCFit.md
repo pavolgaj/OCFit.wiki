@@ -592,3 +592,30 @@ Function for calculation of mass function for models based on LiTE. If the funct
 ||||
 |**Output**|dictionary|Calculated mass function and error.|
 ***
+
+### AbsoluteParam
+### ``OCFit.OCFit.AbsoluteParam(M, i = 90, M_err = 0, i_err = 0)``
+Calculation of mass of the 3rd body and semi-mayor axes for models based on LiTE or
+Agol's models. If the function FitMCMC was used, the uncertainties will be also calculated.
+Obtained values are saved to variable ``paramsMore`` and errors to variable ``paramsMore_err``.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**M**|float|Mass of eclipsing binary.|
+|**i**|float|Inclination of orbit of the 3rd body.|
+|**M_err**|float|Uncertainty of mass of eclipsing binary.|
+|**i_err**|float|Uncertainty of orbital inclination of the 3rd body.|
+||||
+|**Output**|dictionary|Values of calculated parameters and errors.|
+***
+
+### ParamsApsidal
+### ``OCFit.OCFit.ParamsApsidal()``
+Calculation of another parameters of the system for the model of apsidal motion. If the
+function FitMCMC was used, the uncertainties will be also calculated. Obtained values are saved
+to variable ``paramsMore`` and errors to variable ``paramsMore_err``.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**Output**|dictionary|Values of calculated parameters and errors.|
+***
