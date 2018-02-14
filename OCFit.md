@@ -136,3 +136,28 @@ same same as the name of input parameters of this function (except of time ``t``
 ||||
 |**Output**|numpy.array|Values of O-C calculated from model.|
 ***
+
+### AgolInPlanetLin
+### ``OCFit.OCFit.AgolInPlanetLin(t, t0, P, a, w, e, mu3, r3, w3, t03, P3)``
+Function for calculation of O-C based on model of perturbations caused by inner planet
+according to paper [Agol et al. (2005, their eq. (12))](http://adsabs.harvard.edu/abs/2005MNRAS.359..567A) combined with the linear model of O-C. The
+function Epoch has to be used before using this model. Set ``model = 'AgolInPlanetLin'`` for using
+this model. The names of parameters for fitting, setting limits, steps and values of parameters are
+same same as the name of input parameters of this function (except of time t). 
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**t**|numpy.array|Times for calculation the values of O-C.|
+|**t0**|float|Time of reference transit.|
+|**P**|float|Period of transiting exoplanet in days.|
+|**a**|float|Semi-mayor axis of orbits of transiting exoplanet in AU.|
+|**w**|float|Longitude of pericenter of transiting exoplanet in radians.|
+|**e**|float|Eccentricity of the orbit of transiting exoplanet.|
+|**mu3**|float|Reduced mass of the 3 rd body (inner planet).|
+|**r3**|float|Radius of the orbit of the 3 rd body.|
+|**w3**|float|Longitude of pericenter of the 3 rd body.|
+|**t03**|float|Time of pericenter passage of the 3 rd body.|
+|**P3**|float|Period of the 3 rd body in days in days.|
+||||
+|**Output**|numpy.array|Values of O-C calculated from model.|
+***
