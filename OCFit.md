@@ -143,7 +143,7 @@ Function for calculation of O-C based on model of perturbations caused by inner 
 according to paper [Agol et al. (2005, their eq. (12))](http://adsabs.harvard.edu/abs/2005MNRAS.359..567A) combined with the linear model of O-C. The
 function Epoch has to be used before using this model. Set ``model = 'AgolInPlanetLin'`` for using
 this model. The names of parameters for fitting, setting limits, steps and values of parameters are
-same same as the name of input parameters of this function (except of time t). 
+same same as the name of input parameters of this function (except of time ``t``). 
 
 |Parameter|Type|Description|
 |-----|-----|----|
@@ -167,7 +167,7 @@ same same as the name of input parameters of this function (except of time t).
 Function for calculation of O-C based on model of perturbations caused by exterior planet
 according to paper [Agol et al. (2005, their eq. (25))](http://adsabs.harvard.edu/abs/2005MNRAS.359..567A). Set ``model = 'AgolExPlanet'`` for using this
 model. The names of parameters for fitting, setting limits, steps and values of parameters are
-same same as the name of input parameters of this function (except of time t). 
+same same as the name of input parameters of this function (except of time ``t``). 
 
 
 |Parameter|Type|Description|
@@ -178,6 +178,46 @@ same same as the name of input parameters of this function (except of time t).
 |**e3**|float|Eccentricity of the orbit of the 3rd body.|
 |**t03**|float|Time of pericenter passage of the 3rd body.|
 |**P3**|float|Period of the 3rd body.|
+||||
+|**Output**|numpy.array|Values of O-C calculated from model.|
+***
+
+### AgolExPlanetLin
+### ``OCFit.OCFit.AgolExPlanetLin(t, t0, P, mu3, e3, t03, P3)``
+Function for calculation of O-C based on model of perturbations caused by exterior planet
+according to paper [Agol et al. (2005, their eq. (25))](http://adsabs.harvard.edu/abs/2005MNRAS.359..567A) combined with the linear model of O-C.
+The function Epoch has to be used before using this model. Set ``model = 'AgolExPlanetLin'``
+for using this model. The names of parameters for fitting, setting limits, steps and values of
+parameters are same same as the name of input parameters of this function (except of time ``t``).
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**t**|numpy.array|Times for calculation the values of O-C.|
+|**t0**|float|Time of reference transit.|
+|**P**|float|Period of transiting exoplanet in days.|
+|**mu3**|float|Reduced mass of the 3rd body (exterior planet).|
+|**e3**|float|Eccentricity of the orbit of the 3rd body.|
+|**t03**|float|Time of pericenter passage of the 3rd body.|
+|**P3**|float|Period of the 3rd body in days.|
+||||
+|**Output**|numpy.array|Values of O-C calculated from model.|
+***
+
+### LiTE3
+### ``OCFit.OCFit.LiTE3(t, a_sin_i3, e3, w3, t03, P3)``
+Function for calculation of O-C based on model of LiTE caused by presence of the 3rd
+body. Details are in [Irwin (1952)](http://adsabs.harvard.edu/abs/1952ApJ...116..211I). Set ``model = 'LiTE3'`` for using this model. The names of
+parameters for fitting, setting limits, steps and values of parameters are same same as the name
+of input parameters of this function (except of time ``t``).
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**t**|numpy.array|Times for calculation the values of O-C.|
+|**a_sin_i3**|float|Value of a_sin_i3 in AU.|
+|**e3**|float|Eccentricity of the orbit of the 3rd body.|
+|**w3**|float|Longitude of pericenter of orbit of the 3rd body in radians.|
+|**t03**|float|Time of pericenter passage of the 3rd body.|
+|**P3**|float|Period of the 3rd body in days.|
 ||||
 |**Output**|numpy.array|Values of O-C calculated from model.|
 ***
