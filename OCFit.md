@@ -364,3 +364,65 @@ but it is better to use the function KeplerEQ for small values of eccentricity.
 ||||
 |**Output**|numpy.array or float|Values of eccentric anomaly in radians.|
 ***
+
+### Epoch
+### ``OCFit.OCFit.Epoch(t0, P, t = [ ])``
+Calculation of epoch of all observed minima. This function has to be used before fitting
+the model containing linear or quadratic model or model of apsidal motion, eventually plotting
+the figures with x axis in epochs. Obtained epochs are saved to variable ``epoch``.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**t0**|float|Time of reference minimum.|
+|**P**|float|Period in days.|
+|**t**|numpy.array or float, optional|Times of minima.|
+||||
+|**Output**|numpy.array|Calculated epochs.|
+***
+
+### PhaseCurve
+### ``OCFit.FitLinear.PhaseCurve(P, t0, plot = False)``
+Calculation of phase curve on the basis of given linear ephemeris. The final phase curve
+could be display on a figure.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**P**|float|Period.|
+|**t0**|float|Time of reference minimum.|
+|**plot**|boolean, optional|Plot also a figure or only calculated phase curve.|
+||||
+|**Output**|numpy.array|Phases and values of O-C.|
+***
+
+### FitGA
+### ``OCFit.OCFit.FitGA(generation, size, mut = 0.5, SP = 2, plot_graph = False, visible = True,
+n_thread = 1, db = '')``
+Fitting values of O-C using genetic algorithms (GA). For using this function, it is necessary
+to set limits and steps of all fitted parameters. Fitting using GA is
+good to obtain the first estimation of values of parameters which could be used for fitting using
+MC by function FitMCMC.
+
+It is necessary to set suitable number of generations and their size in variables ``generation``
+and ``size``. Total number of the
+conducted calculation of model is ``generation x size``. Fitting routine could be improved by setting
+correct probability of mutations and value of selective pressure.
+
+It is possible to save obtained set of individuals in all generations to file and analyse it
+using function InfoGA.
+
+More detailed informations about using GA could be found in [Hartmann & Rieger (2002)](http://onlinelibrary.wiley.com/book/10.1002/3527600876)
+or [Weise (2011)](http://www.it-weise.de/projects/bookNew.pdf).
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**generation**|integer|Number of generations.|
+|**size**|integer|Size of one generation, i. e. the number of individual in one generation.|
+|**mut**|float, optional|Probability of mutations (in the range from 0 to 1).|
+|**SP**|float, optional|Value of selective pressure (details in [Razali & Geraghty (2011)](http://www.iaeng.org/publication/WCE2011/WCE2011_pp1134-1139.pdf)).|
+|**plot_graph**|boolean, optional|Plotting figure with progress of chi2 error in individual generations.|
+|**visible**|boolean, optional|Display a progress of fitting.|
+|**n_thread**|integer, optional|Number of thread for multithreading.|
+|**db**|string, optional|Name of the file for saving the fitting.|
+||||
+|**Output**|dictionary|Values of fitted parameters.|
+***
