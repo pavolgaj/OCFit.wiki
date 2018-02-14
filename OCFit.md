@@ -333,3 +333,19 @@ given, the corresponding parameter from the class will be used.
 ||||
 |**Output**|numpy.array|Values of O-C calculated from model.|
 ***
+
+### KeplerEQ
+### ``OCFit.OCFit.KeplerEQ(M, e, eps = 1e-10)``
+Function for solving the Kepler’s equation. Newton-Raphson iteration scheme is used for
+solving. The expression S 9 from the paper [Odell & Gooding (1986)](http://adsabs.harvard.edu/abs/1986CeMec..38..307O) is used as started value. The
+solution converge for all values of e and M . Computing time starts rapidly raise for e & 0.9.
+Because of it, the function KeplerEQMarkley is used in this case.
+
+|Parameter|Type|Description|
+|-----|-----|----|
+|**M**|numpy.array or float|Values of mean anomaly in radians.|
+|**e**|float|Eccentricity of the orbit.|
+|**eps**|float, optional|Required accuracy of the solution.|
+||||
+|**Output**|numpy.array or float|Values of eccentric anomaly in radians.|
+***
