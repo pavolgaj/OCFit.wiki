@@ -206,8 +206,8 @@ file or written on screen.
 ***
 
 ### Plot
-### ``OCFit.FitLinear.Plot(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
-### ``OCFit.FitQuad.Plot(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
+### ``OCFit.FitLinear.Plot(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False, fig_size = None)``
+### ``OCFit.FitQuad.Plot(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False, fig_size = None)``
 
 Plotting original values of O-C and linear / quadratic fit. It is possible to save figure
 to ``png`` file (eventually also to ``eps``) or only display it on the screen. Outlier points or points
@@ -243,10 +243,11 @@ plotted figure on according to given weights without errorbars.
 |**trans_weight**|boolean, optional|Transformation of weights to the range 0 – 10.|
 |**bw**|boolean, optional|Black and white figure.|
 |**double_ax**|boolean, optional|Double x axis - dates + epochs.|
+|**fig_size**|tuple, optional|Custom figure size - e.g. (12,6).|
 ***
 ### PlotRes
-### ``OCFit.FitLinear.PlotRes(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
-### ``OCFit.FitQuad.PlotRes(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False)``
+### ``OCFit.FitLinear.PlotRes(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False, fig_size = None)``
+### ``OCFit.FitQuad.PlotRes(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False, fig_size = None)``
 Plotting the new values of O-C calculated for values of fitted parameters. It is
 possible to save figure to ``png`` file (eventually also to ``eps``) or only display it on the screen.
 Outlier points or points with big error could not be plotted. Values of O-C could be
@@ -282,6 +283,7 @@ without errorbars.
 |**trans_weight**|boolean, optional|Transformation of weights to the range 0 – 10.|
 |**bw**|boolean, optional|Black and white figure.|
 |**double_ax**|boolean, optional|Double x axis - dates + epochs.|
+|**fig_size**|tuple, optional|Custom figure size - e.g. (12,6).|
 ***
 
 ### SaveOC
