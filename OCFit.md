@@ -622,7 +622,7 @@ to variable ``paramsMore`` and errors to variable ``paramsMore_err``.
 ***
 
 ### Plot
-### ``OCFit.OCFit.Plot(name = '', no_plot = 0, no_plot_err = 0, params = {}, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, model2 = False, with_res = False, bw = False, double_ax = False, legend = [ ])``
+### ``OCFit.OCFit.Plot(name = '', no_plot = 0, no_plot_err = 0, params = {}, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, model2 = False, with_res = False, bw = False, double_ax = False, legend = [ ], fig_size = None)``
 Plotting original values of O-C and curve of O-C calculated from the fit. It is possible to
 calculate model curve also for different values of parameters. Parameters are entered to ``params``,
 it is a ``dictionary`` with parameters of the model. Eventually, it is possible to plot curve calculated
@@ -666,10 +666,11 @@ without errorbars.
 |**double_ax**|boolean, optional|Double x axis - dates + epochs.|
 |**with_res**|boolean, optional|Common figure with residue.|
 |**legend**|list, optional|List of labels for legend (give '', if the label could not be displayed; the 2nd model given trough params is the last one).|
+|**fig_size**|tuple, optional|Custom figure size - e.g. (12,6).|
 ***
 
 ### PlotRes
-### ``OCFit.OCFit.PlotRes(name = '', no_plot = 0, no_plot_err = 0, params = {}, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax=False)``
+### ``OCFit.OCFit.PlotRes(name = '', no_plot = 0, no_plot_err = 0, params = {}, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax=False, fig_size = None)``
 Plotting residue (new values of O-C) between original values of O-C and O-Cs calculated
 from the fit. It is possible to calculate residue also for different set of parameters. Parameters
 are entered to ``params``, it is a ``dictionary`` with parameters of the model.
@@ -708,6 +709,7 @@ without errorbars.
 |**trans_weight**|boolean, optional|Transformation of weights to the range 0 – 10.|
 |**bw**|boolean, optional|Black and white figure.|
 |**double_ax**|boolean, optional|Double x axis - dates + epochs.|
+|**fig_size**|tuple, optional|Custom figure size - e.g. (12,6).|
 ***
 
 ### Save
