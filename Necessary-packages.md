@@ -1,4 +1,4 @@
-This software works in Python 2.7 with these packages:
+This software works in Python 2.7 or 3 with these packages:
 * numpy - tested on version 1.10.2
 * matplotlib - tested on version 1.5.0
 * PyAstronomy - tested on version 0.9.0
