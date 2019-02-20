@@ -559,7 +559,7 @@ value is saved to variable ``paramsMore`` and error to variable ``paramsMore_err
 ***
 
 ### Summary
-### ``OCFit.OCFit.Sumarry(name = '')``
+### ``OCFit.OCFit.Sumarry(name = None)``
 Summary of values and errors of fitted parameters. It is possible to save output to file or
 display it on the screen.
 
@@ -795,6 +795,16 @@ given).
 ``lin = FitLinear(t, t0, P, err = err)``
 
 ``oc = lin.oc #O-C calculated from original ephemeris``
+
+``#WARNING! FitLinear sorts input data. "oc" is sorted now! Combination of``
+
+``#sorted and unsorted data ("t", "err") leads to bad O-C diagram.``
+
+``#Next to lines sort all data.``
+
+``t = t[lin._order]``
+
+``err = err[lin._order]``
 
 ``#initialization of class OCFit and O-C calculated using FitLinear``
 
