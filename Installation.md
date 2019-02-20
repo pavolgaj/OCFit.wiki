@@ -3,3 +3,7 @@ Windows). The following procedure is only for installation from the source code.
 files and go to new-created folder. Running script ``setup.py`` the installation will be done:
 
 ``python setup.py install``
+
+or using ``pip``
+
+``pip install ocfit``
