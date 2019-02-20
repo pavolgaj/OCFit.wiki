@@ -195,8 +195,8 @@ is necessary to use this function before fitting using MC method by function Fit
 ***
 
 ### Summary
-### ``OCFit.FitLinear.Sumarry(name = '')``
-### ``OCFit.FitQuad.Sumarry(name = '')``
+### ``OCFit.FitLinear.Sumarry(name = None)``
+### ``OCFit.FitQuad.Sumarry(name = None)``
 Summary of values and errors of fitted parameters. The output could be saved to
 file or written on screen.
 
