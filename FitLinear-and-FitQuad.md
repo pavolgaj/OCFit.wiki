@@ -7,8 +7,8 @@ Functions and parameters of the both classes are nearly identical. In the case, 
 some function is only in one function, it is highlighted.
 
 ## Initialization
-### ``OCFit.FitLinear(t, t0, P, oc = [ ], err = [ ])``
-### ``OCFit.FitQuad(t, t0, P, oc = [ ], err = [ ])``
+### ``OCFit.FitLinear(t, t0, P, oc = None, err = None)``
+### ``OCFit.FitQuad(t, t0, P, oc = None, err = None)``
 For initialization these classes, it is necessary to give observed times of minima (O)
 and linear ephemeris of minima, i. e. time of reference minimum and period. If the values
 of O-C are already calculated, they could be given as the next parameter. If not, they
@@ -69,8 +69,8 @@ and new values of O-C stored in variable ``new_oc``.
 
 ***
 ### FitMCMC
-### ``OCFit.FitLinear.FitMCMC(n_iter , limits, steps, fit_params = ['P', 't0'], burn = 0, binn = 1, visible = True, db = '')``
-### ``OCFit.FitQuad.FitMCMC(n_iter , limits, steps, fit_params = ['Q', 'P', 't0'], burn = 0, binn = 1, visible = True, db = '')``
+### ``OCFit.FitLinear.FitMCMC(n_iter , limits, steps, fit_params = None, burn = 0, binn = 1, visible = True, db = None)``
+### ``OCFit.FitQuad.FitMCMC(n_iter , limits, steps, fit_params = None, burn = 0, binn = 1, visible = True, db = None)``
 
 The function for fitting linear / quadratic trend in O-C diagram using Monte Carlo
 (MC) method. Running of this function is possible only if the initial values of fitted
@@ -86,7 +86,7 @@ More detail description of Monte Carlo method is in a part about the class [OCFi
 |**n_iter**|float|Number of MC steps.|
 |**limits**|dictionary|Limits for fitted parameters.|
 |**steps**|dictionary|The steps for fitted parameters.|
-|**fit_params**|list|List of fitted parameters.|
+|**fit_params**|list|List of fitted parameters. Default value ``['P', 't0']`` or ``['Q', 'P', 't0']``.|
 |**burn**|float, optional|Number of MC steps which will be reject from calculation.|
 |**binn**|float, optional|The size of one block for binning.|
 |**db**|string, optional|Name of file for saving MC sampling.|
@@ -164,7 +164,7 @@ if the errors of input data were not given during initialization.
 ### ``OCFit.FitQuad.CorrectErr()``
 Re-normalization of given errors of input data on a basis of values of fitted parameters. This function could not be used before fitting the data. It could be done using
 function FitLinear / FitQuad or FitRobust. The size of error will be set that the value of
-reduced squared error chi2r will be equal 1. For plotting the figure, original values of errors
+reduced squared error chi2r will be equal to 1. For plotting the figure, original values of errors
 are used.
 
 Function is good to use if there is only linear / quadratic trend in the data. Subsequently, during the repeated fitting better values of errors of parameters are obtained.
@@ -182,7 +182,7 @@ the errors of input data are wrong calculated (under- or over-estimated).
 ### ``OCFit.FitQuad.AddWeight(w)``
 Adding the weights and normalization of errors on a basis of values of fitted parameters. This function could not be used before fitting the data. It could be done using
 function FitLinear / FitQuad or FitRobust. The size of error will be set that the value
-of reduced squared error chi2r will be equal 1.
+of reduced squared error chi2r will be equal to 1.
 
 Function is good to use if there is only linear / quadratic trend in the data. Subsequently, during the repeated fitting better values of errors of parameters are obtained. It
 is necessary to use this function before fitting using MC method by function FitMCMC.
@@ -206,8 +206,8 @@ file or written on screen.
 ***
 
 ### Plot
-### ``OCFit.FitLinear.Plot(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False, fig_size = None)``
-### ``OCFit.FitQuad.Plot(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False, fig_size = None)``
+### ``OCFit.FitLinear.Plot(name = None, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = None, epoch = False, min_type = False, weight = None, trans_weight = False, bw = False, double_ax = False, fig_size = None)``
+### ``OCFit.FitQuad.Plot(name = None, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = None, epoch = False, min_type = False, weight = None, trans_weight = False, bw = False, double_ax = False, fig_size = None)``
 
 Plotting original values of O-C and linear / quadratic fit. It is possible to save figure
 to ``png`` file (eventually also to ``eps``) or only display it on the screen. Outlier points or points
@@ -217,14 +217,14 @@ be transformed by subtraction of given offset. If the date was already transform
 it is necessary to disable transformation of x values (``trans = False``) but the value of used
 offset is suitable to set due to the label on x axis. It is also possible to use epochs on x
 axis or also have two axis with Julian dates and epochs together. In the case, if the values
-of O-C of primary and also secondary minima are available, it is possible to distinguished
+of O-C of primary and also secondary minima are available, it is possible to distinguish
 it using the parameter ``min_type = True``. Primary minima are displayed be full circle and
 the secondary by empty circle. If the weights of points are available, they could be shown
 on the figures by entering them to ``weight``. Weights are divided into these categories: 0-3,
 3-5, 5-8, 8-10. In the case, that the weights are not in this interval, it is necessary to
-transform them by setting ``trans_weight = True``. If the errors of data points were setted
+transform them by setting ``trans_weight = True``. If the errors of data points were set
 up during initialization of the class and now the weights are given to ``weight``, there will be
-plotted figure on according to given weights without errorbars.
+plotted figure on according to given weights without error bars.
 
 |Parameter|Type|Description|
 |-----|-----|----|
@@ -246,8 +246,8 @@ plotted figure on according to given weights without errorbars.
 |**fig_size**|tuple, optional|Custom figure size - e.g. (12,6).|
 ***
 ### PlotRes
-### ``OCFit.FitLinear.PlotRes(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False, fig_size = None)``
-### ``OCFit.FitQuad.PlotRes(name = '', no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = '', epoch = False, min_type = False, weight = [ ], trans_weight = False, bw = False, double_ax = False, fig_size = None)``
+### ``OCFit.FitLinear.PlotRes(name = None, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = None, epoch = False, min_type = False, weight = None, trans_weight = False, bw = False, double_ax = False, fig_size = None)``
+### ``OCFit.FitQuad.PlotRes(name = None, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = None, epoch = False, min_type = False, weight = None, trans_weight = False, bw = False, double_ax = False, fig_size = None)``
 Plotting the new values of O-C calculated for values of fitted parameters. It is
 possible to save figure to ``png`` file (eventually also to ``eps``) or only display it on the screen.
 Outlier points or points with big error could not be plotted. Values of O-C could be
@@ -287,8 +287,8 @@ without errorbars.
 ***
 
 ### SaveOC
-### ``OCFit.FitLinear.SaveOC(name, weight = [ ])``
-### ``OCFit.FitQuad.SaveOC(name, weight = [ ])``
+### ``OCFit.FitLinear.SaveOC(name, weight = None)``
+### ``OCFit.FitQuad.SaveOC(name, weight = None)``
 Saving original values of O-C calculated from given linear ephemeris to file. The
 data are in columns: observed times of minima, epochs, values of O-C, errors (if given)
 or weight (if given).
@@ -300,8 +300,8 @@ or weight (if given).
 ***
 
 ### SaveRes
-### ``OCFit.FitLinear.SaveRes(name, weight = [ ])``
-### ``OCFit.FitQuad.SaveRes(name, weight = [ ])``
+### ``OCFit.FitLinear.SaveRes(name, weight = None)``
+### ``OCFit.FitQuad.SaveRes(name, weight = None)``
 Saving residue (new values of O-C) calculated from values of fitted parameters to
 file. The data are in columns: observed times of minima, epochs, values of O-C, errors (if
 given) or weight (if given).
