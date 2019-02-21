@@ -53,29 +53,29 @@ and in the next step fit more complicated changes. It is also useless to fit a p
 has near zero value, has no influence on the shape of the model curve and its value is on the level of its
 uncertainty. A good example is quadratic therm Q in the models LiTE3Quad and LiTE34Quad.
 In the case, that there is not quadratic but the only linear trend in data it is useful to fix it on
-value 0. By its removing from fitted parameters the precision  of the fitting improves and now it is also
-possible to decrease a number of iterations of fitting routines.
+value 0. By its removing from fitted parameters the precision of the fitting improves and now it is also
+possible to decrease the number of iterations of fitting routines.
 
-The second key point is to set suitable interval of parameters for fitting. In many cases,
-they could be wide enough. However, their reduction increase precision of fitting and reduce
-a number of necessary iterations. The values of eccentricity ``e`` and longitude of pericenter ``w``
+The second key point is to set a suitable interval of parameters for fitting. In many cases,
+they could be wide enough. However, their reduction increases the precision of fitting and reduce
+the number of necessary iterations. The values of eccentricity ``e`` and longitude of pericenter ``w``
 could be found in whole logically possible intervals, i. e. from 0 to 1 for eccentricity and from
-0 to 2π for longitude of pericenter. For other parameters (such as period of 3rd body ``P3``), it is
+0 to 2π for the longitude of pericenter. For other parameters (such as period of 3rd body ``P3``), it is
 possible to estimate the interval from the O-C diagram. On the other hand, the value of linear
 ephemeris ``t0`` and ``P`` should be set really small interval because the shape of O-C diagram is very
-sensitive to value of linear ephemeris. Very wide interval often leads to completely wrong results
-of fitting. Depending on specific O-C diagram the width of the searching intervals for linear
+sensitive to the value of linear ephemeris. Very wide interval often leads to completely wrong results
+of fitting. Depending on the specific O-C diagram the width of the searching intervals for linear
 ephemeris should not exceed 1-2 hours. It is the best, if it is possible, avoid fitting of complex
 models together with linear ephemeris.
 
-For successful fitting, it is even necessary to set sufficient number of iterations for each
+For successful fitting, it is even necessary to set a sufficient number of iterations for each
 of fitting algorithms. When genetic algorithms (GA) are used, it should be sufficient to set a
 number of generations and a size of one generation to >= _100 − 200× number of fitted parameters_.
 Like some universal settings, it could be used to set both to the value 1000. For the first test of
 fitting with GA, it is enough to set both parameters to 100. In a case of Monte Carlo method,
-the sufficient number of iterations depends on quality of input data, precision of started values
-and type of model, it is mainly in the range from 1E5 to 1E7 . Some universal value should be
-1E6 . Many times, it is needful to remove at least 1E3 of the first values and use binning with the
+the sufficient number of iterations depends on the quality of input data, the precision of started values
+and type of model, it is mainly in the range from 1E5 to 1E7. Some universal value should be
+1E6. Many times, it is needful to remove at least 1E3 of the first values and use binning with the
 size 10 – 100. For the first estimation, it is enough to use only 1000 iterations without removing
 values and with unity binning.
 
@@ -107,7 +107,7 @@ in [Irwin (1952)](http://adsabs.harvard.edu/abs/1952ApJ...116..211I). It is not 
 |**t**|numpy.array|Times for calculation the values of O-C.|
 |**a_sin_i3**|float|Value of a sin i3 in AU.|
 |**e3**|float|Eccentricity of the orbit of the 3rd body.|
-|**w3**|float|Longitude of pericenter of orbit of the 3rd body in radians.|
+|**w3**|float|Longitude of pericenter of the orbit of the 3rd body in radians.|
 |**t03**|float|Time of pericenter passage of the 3rd body.|
 |**P3**|float|Period of the 3rd body in days.|
 ||||
@@ -116,7 +116,7 @@ in [Irwin (1952)](http://adsabs.harvard.edu/abs/1952ApJ...116..211I). It is not 
 
 ### AgolInPlanet
 ### ``OCFit.OCFit.AgolInPlanet(t, P, a, w, e, mu3, r3, w3, t03, P3)``
-Function for calculation of O-C based on model of perturbations caused by inner planet
+Function for calculation of O-C based on the model of perturbations caused by inner planet
 according to paper [Agol et al. (2005, their eq. (12))](http://adsabs.harvard.edu/abs/2005MNRAS.359..567A). Set ``model = 'AgolInPlanet'`` for using this
 model. The names of parameters for fitting, setting limits, steps and values of parameters are
 same as the name of input parameters of this function (except time ``t``). 
@@ -134,12 +134,12 @@ same as the name of input parameters of this function (except time ``t``).
 |**t03**|float|Time of pericenter passage of the 3rd body.|
 |**P3**|float|Period of the 3rd body in days.|
 ||||
-|**Output**|numpy.array|Values of O-C calculated from model.|
+|**Output**|numpy.array|Values of O-C calculated from the model.|
 ***
 
 ### AgolInPlanetLin
 ### ``OCFit.OCFit.AgolInPlanetLin(t, t0, P, a, w, e, mu3, r3, w3, t03, P3)``
-Function for calculation of O-C based on model of perturbations caused by inner planet
+Function for calculation of O-C based on the model of perturbations caused by inner planet
 according to paper [Agol et al. (2005, their eq. (12))](http://adsabs.harvard.edu/abs/2005MNRAS.359..567A) combined with the linear model of O-C. The
 function Epoch has to be used before using this model. Set ``model = 'AgolInPlanetLin'`` for using
 this model. The names of parameters for fitting, setting limits, steps and values of parameters are
@@ -159,12 +159,12 @@ same as the name of input parameters of this function (except time ``t``).
 |**t03**|float|Time of pericenter passage of the 3rd body.|
 |**P3**|float|Period of the 3 rd body in days in days.|
 ||||
-|**Output**|numpy.array|Values of O-C calculated from model.|
+|**Output**|numpy.array|Values of O-C calculated from the model.|
 ***
 
 ### AgolExPlanet
 ### ``OCFit.OCFit.AgolExPlanet(t, P, mu3, e3, t03, P3)``
-Function for calculation of O-C based on model of perturbations caused by exterior planet
+Function for calculation of O-C based on the model of perturbations caused by exterior planet
 according to paper [Agol et al. (2005, their eq. (25))](http://adsabs.harvard.edu/abs/2005MNRAS.359..567A). Set ``model = 'AgolExPlanet'`` for using this
 model. The names of parameters for fitting, setting limits, steps and values of parameters are
 same as the name of input parameters of this function (except time ``t``). 
@@ -179,7 +179,7 @@ same as the name of input parameters of this function (except time ``t``).
 |**t03**|float|Time of pericenter passage of the 3rd body.|
 |**P3**|float|Period of the 3rd body.|
 ||||
-|**Output**|numpy.array|Values of O-C calculated from model.|
+|**Output**|numpy.array|Values of O-C calculated from the model.|
 ***
 
 ### AgolExPlanetLin
@@ -200,12 +200,12 @@ parameters are same as the name of input parameters of this function (except tim
 |**t03**|float|Time of pericenter passage of the 3rd body.|
 |**P3**|float|Period of the 3rd body in days.|
 ||||
-|**Output**|numpy.array|Values of O-C calculated from model.|
+|**Output**|numpy.array|Values of O-C calculated from the model.|
 ***
 
 ### LiTE3
 ### ``OCFit.OCFit.LiTE3(t, a_sin_i3, e3, w3, t03, P3)``
-Function for calculation of O-C based on model of LiTE caused by presence of the 3rd
+Function for calculation of O-C based on the model of LiTE caused by the presence of the 3rd
 body. Details are in [Irwin (1952)](http://adsabs.harvard.edu/abs/1952ApJ...116..211I). Set ``model = 'LiTE3'`` for using this model. The names of
 parameters for fitting, setting limits, steps and values of parameters are same as the name
 of input parameters of this function (except time ``t``).
@@ -215,16 +215,16 @@ of input parameters of this function (except time ``t``).
 |**t**|numpy.array|Times for calculation the values of O-C.|
 |**a_sin_i3**|float|Value of a sin i3 in AU.|
 |**e3**|float|Eccentricity of the orbit of the 3rd body.|
-|**w3**|float|Longitude of pericenter of orbit of the 3rd body in radians.|
+|**w3**|float|Longitude of pericenter of the orbit of the 3rd body in radians.|
 |**t03**|float|Time of pericenter passage of the 3rd body.|
 |**P3**|float|Period of the 3rd body in days.|
 ||||
-|**Output**|numpy.array|Values of O-C calculated from model.|
+|**Output**|numpy.array|Values of O-C calculated from the model.|
 ***
 
 ### LiTE3Quad
 ### ``OCFit.OCFit.LiTE3Quad(t, t0, P, Q, a_sin_i3, e3, w3, t03, P3)``
-Function for calculation of O-C based on model of LiTE caused by presence of the 3rd body
+Function for calculation of O-C based on the model of LiTE caused by the presence of the 3rd body
 combined with the quadratic model of O-C. Details are in [Irwin (1952)](http://adsabs.harvard.edu/abs/1952ApJ...116..211I). The function Epoch has
 to be used before using this model. Set ``model = 'LiTE3Quad'`` for using this model. The names of
 parameters for fitting, setting limits, steps and values of parameters are same as the name
@@ -238,16 +238,16 @@ of input parameters of this function (except time ``t``).
 |**Q**|float|Quadratic term.|
 |**a_sin_i3**|float|Value of a sin i3 in AU.|
 |**e3**|float|Eccentricity of the orbit of the 3rd body.|
-|**w3**|float|Longitude of pericenter of orbit of the 3rd body in radians.|
+|**w3**|float|Longitude of pericenter of the orbit of the 3rd body in radians.|
 |**t03**|float|Time of pericenter passage of the 3rd body.|
 |**P3**|float|Period of the 3rd body in days.|
 ||||
-|**Output**|numpy.array|Values of O-C calculated from model.|
+|**Output**|numpy.array|Values of O-C calculated from the model.|
 ***
 
 ### LiTE34
 ### ``OCFit.OCFit.LiTE34(t, a_sin_i3, e3, w3, t03, P3, a_sin_i4, e4, w4, t04, P4)``
-Function for calculation of O-C based on model of LiTE caused by presence of the 3rd
+Function for calculation of O-C based on the model of LiTE caused by the presence of the 3rd
 and the 4th body. Details are in [Irwin (1952)](http://adsabs.harvard.edu/abs/1952ApJ...116..211I). Set ``model = 'LiTE34'`` for using this model. The
 names of parameters for fitting, setting limits, steps and values of parameters are same as
 the name of input parameters of this function (except time ``t``). 
@@ -257,21 +257,21 @@ the name of input parameters of this function (except time ``t``).
 |**t**|numpy.array|Times for calculation the values of O-C.|
 |**a_sin_i3**|float|Value of a sin i3 in AU.|
 |**e3**|float|Eccentricity of the orbit of the 3rd body.|
-|**w3**|float|Longitude of pericenter of orbit of the 3rd body in radians.|
+|**w3**|float|Longitude of pericenter of the orbit of the 3rd body in radians.|
 |**t03**|float|Time of pericenter passage of the 3rd body.|
 |**P3**|float|Period of the 3rd body in days.|
 |**a_sin_i4**|float|Value of a sin i4 in AU.|
 |**e4**|float|Eccentricity of the orbit of the 4th body.|
-|**w4**|float|Longitude of pericenter of orbit of the 4th body in radians.|
+|**w4**|float|Longitude of pericenter of the orbit of the 4th body in radians.|
 |**t04**|float|Time of pericenter passage of the 4th body.|
 |**P4**|float|Period of the 4th body in days.|
 ||||
-|**Output**|numpy.array|Values of O-C calculated from model.|
+|**Output**|numpy.array|Values of O-C calculated from the model.|
 ***
 
 ### LiTE34Quad
 ### ``OCFit.OCFit.LiTE34Quad(t, t0, P, Q, a_sin_i3, e3, w3, t03, P3, a_sin_i4, e4, w4, t04, P4)``
-Function for calculation of O-C based on model of LiTE caused by presence of the 3rd
+Function for calculation of O-C based on the model of LiTE caused by the presence of the 3rd
 and the 4th body combined with the quadratic model of O-C. Details are in [Irwin (1952)](http://adsabs.harvard.edu/abs/1952ApJ...116..211I). The
 function Epoch has to be used before using this model. Set ``model = 'LiTE34Quad'`` for using this
 model. The names of parameters for fitting, setting limits, steps and values of parameters are
@@ -285,16 +285,16 @@ same as the name of input parameters of this function (except time ``t``).
 |**Q**|float|Quadratic term.|
 |**a_sin_i3**|float|Value of a sin i3 in AU.|
 |**e3**|float|Eccentricity of the orbit of the 3rd body.|
-|**w3**|float|Longitude of pericenter of orbit of the 3rd body in radians.|
+|**w3**|float|Longitude of pericenter of the orbit of the 3rd body in radians.|
 |**t03**|float|Time of pericenter passage of the 3rd body.|
 |**P3**|float|Period of the 3rd body in days.|
 |**a_sin_i4**|float|Value of a sin i4 in AU.|
 |**e4**|float|Eccentricity of the orbit of the 4th body.|
-|**w4**|float|Longitude of pericenter of orbit of the 4th body in radians.|
+|**w4**|float|Longitude of pericenter of the orbit of the 4th body in radians.|
 |**t04**|float|Time of pericenter passage of the 4th body.|
 |**P4**|float|Period of the 4th body in days.|
 ||||
-|**Output**|numpy.array|Values of O-C calculated from model.|
+|**Output**|numpy.array|Values of O-C calculated from the model.|
 ***
 
 ### Apsidal
@@ -319,9 +319,9 @@ and values of parameters are same as the name of input parameters of this functi
 
 ### Model
 ### ``OCFit.OCFit.Model(t = None, params = None, min_type = None)``
-Function for calculation of selected model of O-C based on given set of parameters in given
+Function for calculation of selected model of O-C based on a given set of parameters in given
 times. Parameters are given using ``dictionary`` and their names are same as names used for setting
-the model (see descriptions of individual models). If some of parameters of this function are not
+the model (see descriptions of individual models). If some of the parameters of this function are not
 given, the corresponding parameter from the class will be used.
 
 |Parameter|Type|Description|
@@ -336,8 +336,8 @@ given, the corresponding parameter from the class will be used.
 ### KeplerEQ
 ### ``OCFit.OCFit.KeplerEQ(M, e, eps = 1e-10)``
 Function for solving the Kepler’s equation. Newton-Raphson iteration scheme is used for
-solving. The expression _S9_ from the paper [Odell & Gooding (1986)](http://adsabs.harvard.edu/abs/1986CeMec..38..307O) is used as started value. The
-solution converges for all values of _e_ and _M_ . Computing time starts rapidly raise for _e>=0.9_.
+solving. The expression _S9_ from the paper [Odell & Gooding (1986)](http://adsabs.harvard.edu/abs/1986CeMec..38..307O) is used as a started value. The
+solution converges for all values of _e_ and _M_. Computing time starts rapidly raise for _e>=0.9_.
 Because of it, the function KeplerEQMarkley is used in this case.
 
 |Parameter|Type|Description|
@@ -352,8 +352,8 @@ Because of it, the function KeplerEQMarkley is used in this case.
 ### KeplerEQMarkley
 ### ``OCFit.OCFit.KeplerEQMarkley(M, e)``
 Function for solving the Kepler’s equation. Non-iterative algorithm from the paper [Markley
-(1995)](http://adsabs.harvard.edu/abs/1995CeMDA..63..101M) is used for solving. Computing time is nearly same, not depending on the given values of
-_e_ and _M_ . The calculation using this algorithm is faster like using function KeplerEQ for _e>=0.9_
+(1995)](http://adsabs.harvard.edu/abs/1995CeMDA..63..101M) is used for solving. Computing time is nearly the same, not depending on the given values of
+_e_ and _M_. The calculation using this algorithm is faster like using function KeplerEQ for _e>=0.9_
 but it is better to use the function KeplerEQ for small values of eccentricity.
 
 |Parameter|Type|Description|
@@ -367,7 +367,7 @@ but it is better to use the function KeplerEQ for small values of eccentricity.
 ### Epoch
 ### ``OCFit.OCFit.Epoch(t0, P, t = None)``
 Calculation of epoch of all observed minima. This function has to be used before fitting
-the model containing linear or quadratic model or model of apsidal motion, eventually plotting
+the model containing a linear or quadratic model or model of apsidal motion, eventually plotting
 the figures with x-axis in epochs. Obtained epochs are saved to variable ``epoch``.
 
 |Parameter|Type|Description|
@@ -381,7 +381,7 @@ the figures with x-axis in epochs. Obtained epochs are saved to variable ``epoch
 
 ### PhaseCurve
 ### ``OCFit.FitLinear.PhaseCurve(P, t0, plot = False)``
-Calculation of phase curve on the basis of given linear ephemeris. The final phase curve
+Calculation of the phase curve on the basis of the given linear ephemeris. The final phase curve
 could be displayed on a figure.
 
 |Parameter|Type|Description|
@@ -395,21 +395,13 @@ could be displayed on a figure.
 
 ### FitGA
 ### ``OCFit.OCFit.FitGA(generation, size, mut = 0.5, SP = 2, plot_graph = False, visible = True, n_thread = 1, db = None)``
-Fitting values of O-C using genetic algorithms (GA). For using this function, it is necessary
-to set limits and steps of all fitted parameters. Fitting using GA is
-good to obtain the first estimation of values of parameters which could be used for fitting using
-MC by function FitMCMC.
+Fitting values of O-C using genetic algorithms (GA). For using this function, it is necessary to set limits and steps of all fitted parameters. Fitting using GA is good to obtain the first estimation of values of parameters which could be used for fitting using MC by function FitMCMC.
 
-It is necessary to set suitable number of generations and their size in variables ``generation``
-and ``size``. Total number of the
-conducted calculation of model is ``generation x size``. Fitting routine could be improved by setting
-correct probability of mutations and value of selective pressure.
+It is necessary to set a suitable number of generations and their size in variables ``generation`` and ``size``. A total number of the conducted calculation of model is ``generation x size``. The fitting routine could be improved by setting the correct probability of mutations and the value of selective pressure.
 
-It is possible to save obtained set of individuals in all generations to file and analyse it
-using function InfoGA.
+It is possible to save the obtained set of individuals in all generations to file and analyse it using function InfoGA.
 
-More detailed information about using GA could be found in [Hartmann & Rieger (2002)](http://onlinelibrary.wiley.com/book/10.1002/3527600876)
-or [Weise (2011)](http://www.it-weise.de/projects/bookNew.pdf).
+More detailed information about using GA could be found in [Hartmann & Rieger (2002)](http://onlinelibrary.wiley.com/book/10.1002/3527600876) or [Weise (2011)](http://www.it-weise.de/projects/bookNew.pdf).
 
 |Parameter|Type|Description|
 |-----|-----|----|
@@ -427,10 +419,7 @@ or [Weise (2011)](http://www.it-weise.de/projects/bookNew.pdf).
 
 ### InfoGA
 ### ``OCFit.OCFit.InfoGA(db, eps = False)``
-Function for detail analysis of results of GA obtained using FitGA. For each of fitted
-parameters, the figure displaying its values through individual generations is generated.
-The figure with progress of the chi2 error in individual generations and the file with summary
-information about fitting is also created.
+Function for detail analysis of results of GA obtained using FitGA. For each of the fitted parameters, the figure displaying its values through individual generations is generated. The figure with the progress of the chi2 error in individual generations and the file with summary information about fitting is also created.
 
 |Parameter|Type|Description|
 |-----|-----|----|
@@ -441,27 +430,20 @@ information about fitting is also created.
 ### FitMCMC
 ### ``OCFit.OCFit.FitMCMC(n_iter, burn = 0, binn = 1, visible = True, db = None)``
 The function for fitting O-C diagram using Markov chain Monte Carlo (MCMC) method.
-It is necessary to have installed package ``pymc`` ([Patil et al., 2010](https://www.jstatsoft.org/article/view/v035i04)). Running of this function is
-possible only if the initial values of fitted parameters were calculated. They could be obtained
-from fitting using function FitGA or by manually setting them in ``params``.
+It is necessary to have installed package ``pymc`` ([Patil et al., 2010](https://www.jstatsoft.org/articleview/v035i04)). Running of this function is possible only if the initial values of fitted parameters were calculated. They could be obtained from fitting using function FitGA or by manually setting them in ``params``.
 
-It is necessary to set suitable number of iterations in a variable ``n_iter``. Sometimes, it is also necessary to set some other
-parameters for MCMC. In case that the initial values of parameters are not close to their optimal
-values to which MC method converge, it is necessary to set using parameter ``burn`` a number of
-MC steps which are removed. Now, the only values in equilibrium are used for the calculation
-of mean values and errors. The next problem could be strong correlation between following MC
-steps. It is possible to reduce it by binning generated sequence of MC steps. The size of one
-block is set up through parameter ``binn``.
+It is necessary to set a suitable number of iterations in a variable ``n_iter``. Sometimes, it is also necessary to set some other parameters for MCMC. In case that the initial values of parameters are not close to their optimal
+values to which MC method converge, it is necessary to set using parameter ``burn`` a number of MC steps which are removed. Now, the only values in equilibrium are used for the calculation of mean values and errors. The next problem could be a strong correlation between following MC steps. It is possible to reduce it by binning the generated sequence of MC steps. The size of one block is set up through parameter ``binn``.
 
 Obtained MC sampling could be saved to file and analysed by function InfoMCMC.
 
 If the errors of data points were not given during initialization of class, it is necessary to
 calculate it using function CalcErr. Eventually, if the weights are available, it is necessary to
 transform them into the errors using function AddWeight. In a case, that fitting using FitGA gives
-good results but fitting using MCMC method worsen them, it could be problem in over-estimated
+good results but fitting using the MCMC method worsen them, it could be a problem in over-estimated
 errors of data points. It is possible to normalise them using CorrectErr.
 
-More details about using MCMC method could be found in [Brooks et al. (2011)](https://www.crcpress.com/Handbook-of-Markov-Chain-Monte-Carlo/Brooks-Gelman-Jones-Meng/p/book/9781420079418).
+More details about using the MCMC method could be found in [Brooks et al. (2011)](https://www.crcpress.com/Handbook-of-Markov-Chain-Monte-Carlo/Brooks-Gelman-Jones-Meng/p/book/9781420079418).
 
 |Parameter|Type|Description|
 |-----|-----|----|
@@ -476,7 +458,7 @@ More details about using MCMC method could be found in [Brooks et al. (2011)](ht
 
 ### InfoMCMC
 ### ``OCFit.OCFit.InfoMCMC(db, eps = False, geweke = False)``
-Function for detail analysis of MCMC sampling obtained by FitMCMC. It will be generated a plot with trace of fitting and common plot with trace and histogram for each of fitted
+Function for detail analysis of MCMC sampling obtained by FitMCMC. It will be generated a plot with a trace of fitting and common plot with trace and histogram for each of the fitted
 parameters. An also, the file with brief information about sampling, obtained values and errors
 of the parameter will be created. It is also possible to plot figures for Geweke analysis (details
 in [Geweke (1992)](http://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.27.2952)).
@@ -485,7 +467,7 @@ Few common figures for all fitted parameters will be generated, too. There are h
 deviances, correlation plots and 2D histograms displaying the confidence regions. For 2D histograms, the function ConfInt is used, everyone else is generated by the class TraceAnalysis
 from PyAstronomy.
 
-The last output is table with correlation coefficients between fitted parameters.
+The last output is a table with correlation coefficients between fitted parameters.
 
 |Parameter|Type|Description|
 |-----|-----|----|
@@ -500,9 +482,9 @@ Calculation of errors of input data on a basis of values of fitted parameters. T
 could not be used before fitting the data. For all point, the same error will be assigned. The size
 of error will be set that the value of reduced squared error chi2r will be equal to 1.
 
-It is necessary to use this function before fitting using MC method by function FitMCMC
+It is necessary to use this function before fitting using the MC method by function FitMCMC
 if the errors of input data were not given during initialization. It is possible to fit data using
-genetic algorithms by function FitGA. It is assumed that actual values of parameters give model
+genetic algorithms by function FitGA. It is assumed that actual values of parameters give the model
 O-C close to the real data.
 
 |Parameter|Type|Description|
@@ -518,7 +500,7 @@ This function could not be used before fitting the data. The size of error will 
 value of reduced squared error chi2r will be equal to 1. For plotting the figure, original values of errors
 are used.
 
-It is useful to use this function before fitting using MC method by function FitMCMC if
+It is useful to use this function before fitting using the MC method by function FitMCMC if
 the errors of input data are wrong calculated (under- or over-estimated). It is possible to fit data
 using genetic algorithms by function FitGA. It is assumed that actual values of parameters give
 model O-C close to the real data.
@@ -535,7 +517,7 @@ Adding the weights and normalization of errors on a basis of values of fitted pa
 This function could not be used before fitting the data. The size of error will be set that the
 value of reduced squared error chi2r will be equal to 1.
 
-It is necessary to use this function before fitting using MC method by function FitMCMC.
+It is necessary to use this function before fitting using the MC method by function FitMCMC.
 It is possible to fit data using genetic algorithms by function FitGA. It is assumed that actual
 values of parameters give model O-C close to the real data.
 
@@ -560,7 +542,7 @@ value is saved to variable ``paramsMore`` and error to variable ``paramsMore_err
 
 ### Summary
 ### ``OCFit.OCFit.Sumarry(name = None)``
-Summary of values and errors of fitted parameters. It is possible to save output to file or
+Summary of values and errors of fitted parameters. It is possible to save the output to file or
 display it on the screen.
 
 |Parameter|Type|Description|
@@ -732,8 +714,8 @@ includes all the functions of the class OCFit.
 
 ### SaveModel
 ### ``OCFit.OCFit.SaveModel(name, E_min = None, E_max = None, n = 1000, params = None, t0 = None, P = None)``
-Saving model curve of O-C calculated on the basis of the fit to file. It is possible to
-calculate model curve also for different set of parameters. Parameters are entered to ``params``, it is
+Saving the model curve of O-C calculated on the basis of the fit to file. It is possible to
+calculate the model curve also for a different set of parameters. Parameters are entered to ``params``, it is
 a ``dictionary`` with parameters of the model. The data are in columns: observed times of minima,
 epochs, model values of O-C.
 
