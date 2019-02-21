@@ -22,18 +22,18 @@ parameters for fitting and model of O-C which will be used for fitting.
 
 |Parameter|Type|Description|
 |-----|-----|----|
-|**limits**|dictionary|Limits of fitted parameters. It is necessary to set the list with lower and upper limit for each fitted parameter. The names of parameters are said in description of specific model.|
-|**steps**|dictionary|Steps of fitted parameters. It is necessary to set the size of step for each fitted parameter. The names of parameters are said in description of specific model.|
-|**fit_params**|list|The list of parameters which will be fitted. The names of parameters are said in description of specific model.|
-|**params**|dictionary, optional|The values of fixed parameters. The names of parameters are said in description of specific model.|
-|**model**|string, optional|Setting model which will be used for fitting of O-C. The name of model is same as name of function for calculation it. The default model is LiTE3.|
+|**limits**|dictionary|Limits of fitted parameters. It is necessary to set the list with a lower and upper limit for each fitted parameter. The names of parameters are said in a description of the specific model.|
+|**steps**|dictionary|Steps of fitted parameters. It is necessary to set the size of the step for each fitted parameter. The names of parameters are said in the description of the specific model.|
+|**fit_params**|list|The list of parameters which will be fitted. The names of parameters are said in the description of the specific model.|
+|**params**|dictionary, optional|The values of fixed parameters. The names of parameters are said in the description of the specific model.|
+|**model**|string, optional|Setting model which will be used for fitting of O-C. The name of the model is the same as the name of the function for calculation it. The default model is LiTE3.|
 
 ## Working with weights of data points
 If it is possible, it is better to work directly with errors of data points and no with weights!
-In the case of work with weight (_w_), the errors could be compute as _1/w_. But in many cases,
+In the case of work with weight (_w_), the errors could be computed as _1/w_. But in many cases,
 these errors are really over-estimated.
 
-During working with weights is very good to follow these instruction:
+During working with weights is very good to follow this instruction:
 1. during initialization set errors as _1/w_
 2. fitting using FitGA
 3. re-normalization of errors using AddWeight
@@ -42,18 +42,18 @@ During working with weights is very good to follow these instruction:
 6. in the plotting figures enter weights in parameter ``weight`` and eventually use also ``trans_weight = True``
 
 ## General notes to the work with the class OCFit
-The base of successful fitting is to choose appropriate model. It is useful to minimize the
-number of model parameter and also number of fitted parameter. It means, not use model
-with a lot of parameters while many of them are fixed, if it is not really necessary. Using of
-such complicated model unnecessarily extends computing time and sometimes also decrease a
+The base of successful fitting is to choose an appropriate model. It is useful to minimize the
+number of model parameter and also a number of fitted parameters. It means, not use a model
+with a lot of parameters while many of them are fixed if it is not really necessary. Using of
+such complicated model unnecessarily extends computing time and sometimes also decrease the
 quality of results. Because of this fact, it is sometimes more appropriate to work with residue
-and not with original data, e. g. for fitting O-C influenced by LiTE from 3rd and also 4th body.
+and not with original data, e. g. for fitting O-C influenced by LiTE from 3rd and also the 4th body.
 Eventually, firstly remove linear / quadratic trend using functions from [FitLinear and FitQuad](https://github.com/pavolgaj/OCFit/wiki/FitLinear-and-FitQuad)
 and in the next step fit more complicated changes. It is also useless to fit a parameter which
-has near zero value, has no influence on shape of model curve and its value is on level of its
-uncertainty. Good example is quadratic therm Q in the models LiTE3Quad and LiTE34Quad.
-In the case, that there is not quadratic but only linear trend in data it is useful to fix it on
-value 0. Its removing from fitted parameters improve precision of the fitting and now it is also
+has near zero value, has no influence on the shape of the model curve and its value is on the level of its
+uncertainty. A good example is quadratic therm Q in the models LiTE3Quad and LiTE34Quad.
+In the case, that there is not quadratic but the only linear trend in data it is useful to fix it on
+value 0. By its removing from fitted parameters the precision  of the fitting improves and now it is also
 possible to decrease a number of iterations of fitting routines.
 
 The second key point is to set suitable interval of parameters for fitting. In many cases,
