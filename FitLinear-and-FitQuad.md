@@ -145,12 +145,12 @@ curve could be display on a figure.
 ### ``OCFit.FitLinear.CalcErr()``
 ### ``OCFit.FitQuad.CalcErr()``
 Calculation of errors of input data on a basis of values of fitted parameters. This
-function could not be used before fitting the data. It could be done using function
+function could not be used before fitting the data. It could be done using the function
 FitLinear / FitQuad or FitRobust. For all point, the same error will be assigned. The
-size of error will be set that the value of reduced squared error chi2r will be equal 1.
+size of error will be set that the value of reduced squared error chi2r will be equal to 1.
 
-Function is good to use if there is only linear / quadratic trend in the data. Subsequently, during the repeated fitting better values of errors of parameters are obtained. It
-is necessary to use this function before fitting using MC method by function FitMCMC
+The function is good to use if there is the only linear / quadratic trend in the data. Subsequently, during the repeated fitting better values of errors of parameters are obtained. It
+is necessary to use this function before fitting using the MC method by function FitMCMC
 if the errors of input data were not given during initialization.
 
 |Parameter|Type|Description|
@@ -167,8 +167,8 @@ function FitLinear / FitQuad or FitRobust. The size of error will be set that th
 reduced squared error chi2r will be equal to 1. For plotting the figure, original values of errors
 are used.
 
-Function is good to use if there is only linear / quadratic trend in the data. Subsequently, during the repeated fitting better values of errors of parameters are obtained.
-It is useful to use this function before fitting using MC method by function FitMCMC if
+The function is good to use if there is the only linear / quadratic trend in the data. Subsequently, during the repeated fitting better values of errors of parameters are obtained.
+It is useful to use this function before fitting using the MC method by function FitMCMC if
 the errors of input data are wrong calculated (under- or over-estimated).
 
 |Parameter|Type|Description|
@@ -184,8 +184,8 @@ Adding the weights and normalization of errors on a basis of values of fitted pa
 function FitLinear / FitQuad or FitRobust. The size of error will be set that the value
 of reduced squared error chi2r will be equal to 1.
 
-Function is good to use if there is only linear / quadratic trend in the data. Subsequently, during the repeated fitting better values of errors of parameters are obtained. It
-is necessary to use this function before fitting using MC method by function FitMCMC.
+The function is good to use if there is the only linear / quadratic trend in the data. Subsequently, during the repeated fitting better values of errors of parameters are obtained. It
+is necessary to use this function before fitting using the MC method by function FitMCMC.
 
 |Parameter|Type|Description|
 |-----|-----|----|
@@ -209,17 +209,16 @@ file or written on screen.
 ### ``OCFit.FitLinear.Plot(name = None, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = None, epoch = False, min_type = False, weight = None, trans_weight = False, bw = False, double_ax = False, fig_size = None)``
 ### ``OCFit.FitQuad.Plot(name = None, no_plot = 0, no_plot_err = 0, eps = False, oc_min = True, time_type = 'JD', offset = 2400000, trans = True, title = None, epoch = False, min_type = False, weight = None, trans_weight = False, bw = False, double_ax = False, fig_size = None)``
 
-Plotting original values of O-C and linear / quadratic fit. It is possible to save figure
+Plotting original values of O-C and linear / quadratic fit. It is possible to save the figure
 to ``png`` file (eventually also to ``eps``) or only display it on the screen. Outlier points or points
 with big error could not be plotted. Values of O-C could be displayed in minutes or in
-days. It is possible to set different type of Julian date displayed on x-label. Date could
+days. It is possible to set different type of Julian date displayed on x-label. The date could
 be transformed by subtraction of given offset. If the date was already transformed before,
-it is necessary to disable transformation of x values (``trans = False``) but the value of used
-offset is suitable to set due to the label on x axis. It is also possible to use epochs on x
-axis or also have two axis with Julian dates and epochs together. In the case, if the values
+it is necessary to disable transformation of x-values (``trans = False``) but the value of the used
+offset is suitable to set due to the label on the x-axis. It is also possible to use epochs on the x-axis or also have two axes with Julian dates and epochs together. In the case, if the values
 of O-C of primary and also secondary minima are available, it is possible to distinguish
 it using the parameter ``min_type = True``. Primary minima are displayed be full circle and
-the secondary by empty circle. If the weights of points are available, they could be shown
+the secondary by an empty circle. If the weights of points are available, they could be shown
 on the figures by entering them to ``weight``. Weights are divided into these categories: 0-3,
 3-5, 5-8, 8-10. In the case, that the weights are not in this interval, it is necessary to
 transform them by setting ``trans_weight = True``. If the errors of data points were set
@@ -252,19 +251,19 @@ Plotting the new values of O-C calculated for values of fitted parameters. It is
 possible to save figure to ``png`` file (eventually also to ``eps``) or only display it on the screen.
 Outlier points or points with big error could not be plotted. Values of O-C could be
 displayed in minutes or in days. It is possible to set different type of Julian date displayed
-on x-label. Date could be transformed by subtraction of given offset. If the date was
-already transformed before, it is necessary to disable transformation of x values (``trans
-= False``) but the value of used offset is suitable to set due to the label on x axis. It is
-also possible to use epochs on x axis or also have two axis with Julian dates and epochs
+on x-label. The date could be transformed by subtraction of given offset. If the date was
+already transformed before, it is necessary to disable transformation of x-values (``trans
+= False``) but the value of the used offset is suitable to set due to the label on the x-axis. It is
+also possible to use epochs on the x-axis or also have two axes with Julian dates and epochs
 together. In the case, if the values of O-C of primary and also secondary minima are
-available, it is possible to distinguished it using the parameter ``min_type = True``. Primary
-minima are displayed be full circle and the secondary by empty circle. If the weights
+available, it is possible to distinguish it using the parameter ``min_type = True``. Primary
+minima are displayed be full circle and the secondary by an empty circle. If the weights
 of points are available, they could be shown on the figures by entering them to ``weight``.
 Weights are divided into these categories: 0-3, 3-5, 5-8, 8-10. In the case, that the weights
 are not in this interval, it is necessary to transform them by setting ``trans_weight = True``.
-If the errors of data points were setted up during initialization of the class and now the
+If the errors of data points were set up during initialization of the class and now the
 weights are given to ``weight``, there will be plotted figure on according to given weights
-without errorbars.
+without error bars.
 
 |Parameter|Type|Description|
 |-----|-----|----|
@@ -313,7 +312,7 @@ given) or weight (if given).
 ***
 
 ## Example
-Example of work with both classes with simulated data. Data from file is simply to load
+Example of work with both classes with simulated data. Data from the file is simply to load
 using function ``numpy.loadtxt``.
 
 ``from OCFit import FitQuad, FitLinear``
