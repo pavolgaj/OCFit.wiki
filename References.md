@@ -2,7 +2,7 @@ Agol, E. et al., 2005, MNRAS, 359, 567
 
 Brooks, S. et al. 2011. Handbook of Markov Chain Monte Carlo. CRC Press.
 
-Gajdoš, P., Parimucha, Š., 2019, OEJV, in preparation
+Gajdoš, P., Parimucha, Š., 2019, OEJV, 197, 71
 
 Geweke J., 1992, in Bernardo J. M. et al., eds, Evaluating the accuracy of sampling-based
 approaches to calculating posterior moments. Clarendon Press, Oxford, p. 169
